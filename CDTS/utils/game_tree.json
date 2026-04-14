@@ -1,0 +1,92 @@
+{
+    "Min Max": {
+      "ll_child": "2 Max",
+      "l_child": "2 Max",
+      "r_child": "Min 6",
+      "rr_child": "Min 6"
+    },
+    "2 Max": {
+      "ll_child": "3 Max",
+      "l_child": "3 Max",
+      "r_child": "2 6",
+      "rr_child": "Min 5"
+    },
+    "Min 6": {
+      "ll_child": "3 Max",
+      "l_child": "2 6",
+      "r_child": "Min 5",
+      "rr_child": "Min 5"
+    },
+    "3 Max": {
+      "ll_child": "4 Max",
+      "l_child": "4 Max",
+      "r_child": "3 6",
+      "rr_child": "2 5"
+    },
+    "2 6": {
+      "ll_child": "4 Max",
+      "l_child": "3 6",
+      "r_child": "2 5",
+      "rr_child": "Min 4"
+    },
+    "Min 5": {
+      "ll_child": "3 6",
+      "l_child": "2 5",
+      "r_child": "Min 4",
+      "rr_child": "Min 4"
+    },
+    "4 Max": {
+      "ll_child":"5 Max",
+      "l_child": "5 Max",
+      "r_child": "4 6",
+      "rr_child": "3 5"
+    },
+    "3 6": {
+      "ll_child": "5 Max",
+      "l_child": "4 6",
+      "r_child": "3 5",
+      "rr_child": "2 4"
+    },
+    "2 5": {
+      "ll_child": "4 6",
+      "l_child": "3 5",
+      "r_child": "2 4",
+      "rr_child": "Min 3"
+    },
+    "Min 4": {
+      "ll_child": "3 5",
+      "l_child": "2 4",
+      "r_child": "Min 3",
+      "rr_child": "Min 3"
+    },
+    "5 Max": {
+      "ll_child": "6 Max",
+      "l_child": "6 Max",
+      "r_child": "5 6",
+      "rr_child": "4 5"
+    },
+    "4 6": {
+      "ll_child": "6 Max",
+      "l_child": "5 6",
+      "r_child": "4 5",
+      "rr_child": "3 4"
+    },
+    "3 5": {
+      "ll_child": "5 6",
+      "l_child": "4 5",
+      "r_child": "3 4",
+      "rr_child": "2 3"
+    },
+    "2 4": {
+      "ll_child": "4 5",
+      "l_child": "3 4",
+      "r_child": "2 3",
+      "rr_child": "Min 2"
+    },
+    "Min 3": {
+      "ll_child": "3 4",
+      "l_child": "2 3",
+      "r_child": "Min 2",
+      "rr_child": "Min 2"
+    }
+  }

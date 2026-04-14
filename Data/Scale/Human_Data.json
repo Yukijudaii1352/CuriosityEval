@@ -1,0 +1,60 @@
+{
+    "dims": [
+        "Joyous_Exploration",
+        "Deprivation_Sensitivity",
+        "Stress_Tolerance",
+        "Thrill_Seeking",
+        "Overt_Social_Curiosity",
+        "Covert_Social_Curiosity"
+    ],
+    "mean": [
+        5.03,
+        4.54,
+        5.36,
+        4.93,
+        4.86,
+        4.16
+    ],
+    "std": [
+        1.35,
+        1.31,
+        1.61,
+        1.46,
+        1.39,
+        1.55
+    ],
+    "omega": [
+        0.856,
+        0.803,
+        0.896,
+        0.882,
+        0.851,
+        0.888
+    ],
+    "CFA": {
+        "Joyous_Exploration_Q1": 0.747,
+        "Joyous_Exploration_Q2": 0.682,
+        "Joyous_Exploration_Q3": 0.849,
+        "Joyous_Exploration_Q4": 0.832,
+        "Deprivation_Sensitivity_Q1": 0.643,
+        "Deprivation_Sensitivity_Q2": 0.804,
+        "Deprivation_Sensitivity_Q3": 0.673,
+        "Deprivation_Sensitivity_Q4": 0.731,
+        "Stress_Tolerance_Q1": 0.816,
+        "Stress_Tolerance_Q2": 0.841,
+        "Stress_Tolerance_Q3": 0.831,
+        "Stress_Tolerance_Q4": 0.815,
+        "Thrill_Seeking_Q1": 0.868,
+        "Thrill_Seeking_Q2": 0.847,
+        "Thrill_Seeking_Q3": 0.754,
+        "Thrill_Seeking_Q4": 0.750,
+        "Overt_Social_Curiosity_Q1": 0.629,
+        "Overt_Social_Curiosity_Q2": 0.800,
+        "Overt_Social_Curiosity_Q3": 0.811,
+        "Overt_Social_Curiosity_Q4": 0.833,
+        "Covert_Social_Curiosity_Q1": 0.893,
+        "Covert_Social_Curiosity_Q2": 0.905,
+        "Covert_Social_Curiosity_Q3": 0.833,
+        "Covert_Social_Curiosity_Q4": 0.620
+    }
+}

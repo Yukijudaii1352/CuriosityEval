@@ -1,0 +1,567 @@
+nohup: ignoring input
+run sh: `/data/miniconda3/envs/env-3.10.6/bin/python3.10 /group/40048/zcharowang/Swift/ms-swift/swift/cli/rlhf.py --rlhf_type grpo --model /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150 --dataset /group/40048/zcharowang/Curiosity/Data/Train/v2/Math_grpo.jsonl --output_dir /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift --external_plugins ./reward.py --reward_funcs external_format_and_accuracy_reward --split_dataset_ratio 0.1 --train_type full --attn_impl flash_attn --max_length 10240 --max_completion_length 2048 --num_train_epochs 2 --learning_rate 1e-5 --per_device_train_batch_size 4 --per_device_eval_batch_size 4 --gradient_accumulation_steps 2 --num_generations 4 --save_steps 100 --save_total_limit 2 --logging_steps 1 --warmup_ratio 0.05 --dataloader_num_workers 4 --temperature 1.0 --top_p 0.85 --log_completions true`
+[INFO:swift] Successfully registered `/group/40048/zcharowang/Swift/ms-swift/swift/llm/dataset/data/dataset_info.json`.
+[INFO:swift] Setting args.remove_unused_columns: False
+[INFO:swift] Successfully imported external_plugins: ['./reward.py'].
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150
+[INFO:swift] Successfully loaded /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150/args.json.
+[INFO:swift] Setting model_type: internlm3
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[INFO:swift] Setting args.lazy_tokenize: False
+[INFO:swift] output_dir: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359
+[INFO:swift] Global seed set to 42
+[INFO:swift] args: RLHFArguments(
+_n_gpu=-1,
+acc_strategy=token,
+accelerator_config={'dispatch_batches': False},
+adafactor=False,
+adalora_beta1=0.85,
+adalora_beta2=0.85,
+adalora_deltaT=1,
+adalora_init_r=12,
+adalora_orth_reg_weight=0.5,
+adalora_target_r=8,
+adalora_tfinal=0,
+adalora_tinit=0,
+adam_beta1=0.9,
+adam_beta2=0.95,
+adam_epsilon=1e-08,
+adapter_act=gelu,
+adapter_length=128,
+adapters=[],
+add_version=True,
+agent_template=None,
+aligner_lr=None,
+async_generate=False,
+attn_impl=flash_attn,
+auto_find_batch_size=False,
+average_tokens_across_devices=False,
+batch_eval_metrics=False,
+beta=0.04,
+bf16=True,
+bf16_full_eval=False,
+bnb_4bit_compute_dtype=torch.bfloat16,
+bnb_4bit_quant_storage=None,
+bnb_4bit_quant_type=nf4,
+bnb_4bit_use_double_quant=True,
+boft_block_num=0,
+boft_block_size=4,
+boft_dropout=0.0,
+boft_n_butterfly_factor=1,
+cached_dataset=[],
+center_rewards_coefficient=None,
+check_model=True,
+chord_enable_phi_function=False,
+chord_mu_decay_steps=None,
+chord_mu_peak=None,
+chord_mu_valley=None,
+chord_mu_warmup_steps=None,
+chord_sft_dataset=None,
+chord_sft_per_device_train_batch_size=None,
+ckpt_dir=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150,
+cliprange=0.2,
+cliprange_value=0.2,
+columns={},
+completion_length_limit_scope=per_round,
+cosine_max_len=None,
+cosine_max_len_value_correct=0.5,
+cosine_max_len_value_wrong=0.0,
+cosine_min_len_value_correct=1.0,
+cosine_min_len_value_wrong=-0.5,
+cpo_alpha=1.0,
+create_checkpoint_symlink=False,
+custom_dataset_info=[],
+custom_register_path=[],
+data_parallel_size=None,
+data_seed=42,
+dataloader_drop_last=False,
+dataloader_num_workers=4,
+dataloader_persistent_workers=False,
+dataloader_pin_memory=True,
+dataloader_prefetch_factor=None,
+dataset=['/group/40048/zcharowang/Curiosity/Data/Train/v2/Math_grpo.jsonl'],
+dataset_num_proc=1,
+dataset_shuffle=True,
+ddp_backend=None,
+ddp_broadcast_buffers=None,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=None,
+ddp_timeout=18000000,
+debug=None,
+deepspeed=None,
+deepspeed_autotp_size=None,
+delta=None,
+desirable_weight=1.0,
+device_map=None,
+disable_tqdm=None,
+discopop_tau=0.05,
+do_eval=False,
+do_predict=False,
+do_train=False,
+download_mode=reuse_dataset_if_exists,
+ds3_gather_for_generation=True,
+dynamic_sample=False,
+early_stop_interval=None,
+enable_channel_loss=False,
+enable_dft_loss=False,
+epsilon=0.2,
+epsilon_high=None,
+eval_accumulation_steps=None,
+eval_dataset=[],
+eval_dataset_args=None,
+eval_delay=0,
+eval_do_concat_batches=True,
+eval_generation_config=None,
+eval_limit=None,
+eval_on_start=False,
+eval_steps=100.0,
+eval_strategy=steps,
+eval_use_evalscope=False,
+eval_use_gather_object=False,
+external_plugins=['./reward.py'],
+extra_eval_args=None,
+fourier_n_frequency=2000,
+fourier_scaling=300.0,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+freeze_aligner=True,
+freeze_llm=False,
+freeze_parameters=[],
+freeze_parameters_ratio=0.0,
+freeze_parameters_regex=None,
+freeze_vit=True,
+fsdp=,
+fsdp_config=None,
+fsdp_min_num_params=0,
+fsdp_transformer_layer_cls_to_wrap=None,
+full_determinism=False,
+galore_cos_threshold=0.4,
+galore_gamma_proj=2,
+galore_optim_per_parameter=False,
+galore_proj_bits=4,
+galore_proj_group_size=256,
+galore_proj_quant=False,
+galore_proj_type=std,
+galore_quantization=False,
+galore_queue_size=5,
+galore_rank=128,
+galore_scale=1.0,
+galore_target_modules=None,
+galore_update_proj_gap=50,
+galore_with_embedding=False,
+gamma=1.0,
+gc_collect_after_offload=False,
+generation_batch_size=None,
+generation_config=None,
+generation_max_length=None,
+generation_num_beams=None,
+gpu_memory_utilization=None,
+gradient_accumulation_steps=2,
+gradient_checkpointing=True,
+gradient_checkpointing_kwargs=None,
+greater_is_better=False,
+group_by_length=False,
+half_precision_backend=auto,
+hqq_axis=None,
+hub_always_push=False,
+hub_model_id=None,
+hub_private_repo=None,
+hub_strategy=every_save,
+hub_token=<HUB_TOKEN>,
+ignore_args_error=False,
+ignore_data_skip=False,
+importance_sampling_level=token,
+include_for_metrics=[],
+include_inputs_for_metrics=False,
+include_num_input_tokens_seen=False,
+include_tokens_per_second=False,
+init_strategy=None,
+init_weights=True,
+interleave_prob=None,
+jit_mode_eval=False,
+kl_coef=0.05,
+label_names=None,
+label_smoothing=0,
+label_smoothing_factor=0.0,
+lam=0.95,
+lazy_tokenize=False,
+ld_alpha=None,
+learning_rate=1e-05,
+length_column_name=length,
+limit_mm_per_prompt=None,
+lisa_activated_layers=0,
+lisa_step_interval=20,
+llamapro_num_groups=None,
+llamapro_num_new_blocks=4,
+lmbda=0.5,
+load_args=False,
+load_best_model_at_end=False,
+load_data_args=False,
+load_from_cache_file=True,
+local_rank=-1,
+local_repo_path=None,
+local_rollout_forward_batch_size=64,
+log_completions=True,
+log_entropy=False,
+log_level=passive,
+log_level_replica=warning,
+log_on_each_node=True,
+logging_dir=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359/runs,
+logging_first_step=True,
+logging_nan_inf_filter=True,
+logging_steps=1,
+logging_strategy=steps,
+logprobs=False,
+lora_alpha=32,
+lora_bias=none,
+lora_dropout=0.05,
+lora_dtype=None,
+lora_ga_batch_size=2,
+lora_ga_direction=ArB2r,
+lora_ga_iters=2,
+lora_ga_max_length=1024,
+lora_ga_scale=stable,
+lora_ga_stable_gamma=16,
+lora_modules=[],
+lora_rank=8,
+lorap_lr_ratio=None,
+loss_scale=last_round,
+loss_type=grpo,
+loss_weights=None,
+lr_scheduler_kwargs=None,
+lr_scheduler_type=cosine,
+max_completion_length=2048,
+max_epochs=None,
+max_grad_norm=1.0,
+max_length=10240,
+max_memory={},
+max_model_len=None,
+max_new_tokens=2048,
+max_pixels=None,
+max_resample_times=3,
+max_steps=-1,
+max_turns=None,
+metric=None,
+metric_for_best_model=loss,
+missing_eos_penalty=None,
+model=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150,
+model_author=None,
+model_kwargs={},
+model_name=None,
+model_revision=None,
+model_type=internlm3,
+modules_to_save=[],
+move_model_batches=None,
+mp_parameters=,
+multi_turn_func=None,
+multi_turn_scheduler=None,
+neftune_noise_alpha=None,
+new_special_tokens=[],
+no_cuda=False,
+norm_bbox=None,
+num_beams=1,
+num_generations=4,
+num_iterations=1,
+num_labels=None,
+num_mini_batches=1,
+num_ppo_epochs=4,
+num_sample_generations=10,
+num_train_epochs=2.0,
+offload_model=False,
+offload_optimizer=False,
+optim=adamw_torch,
+optim_args=None,
+optim_target_modules=None,
+optimizer=None,
+output_dir=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359,
+overlong_filter=False,
+overwrite_output_dir=False,
+packing=False,
+packing_length=None,
+padding_free=False,
+padding_side=right,
+past_index=-1,
+per_device_eval_batch_size=4,
+per_device_train_batch_size=4,
+predict_with_generate=False,
+prediction_loss_only=False,
+problem_type=None,
+push_to_hub=False,
+push_to_hub_model_id=None,
+push_to_hub_organization=None,
+push_to_hub_token=<PUSH_TO_HUB_TOKEN>,
+quant_bits=None,
+quant_method=None,
+ray_scope=last,
+ref_adapters=[],
+ref_model=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150,
+ref_model_mixup_alpha=0.6,
+ref_model_revision=None,
+ref_model_sync_steps=512,
+ref_model_type=internlm3,
+reft_args=None,
+reft_intervention_type=LoreftIntervention,
+reft_layer_key=None,
+reft_layers=None,
+reft_rank=4,
+remove_unused_columns=False,
+repetition_max_penalty=-1.0,
+repetition_n_grams=3,
+repetition_penalty=1.0,
+report_to=['tensorboard'],
+response_length=2048,
+response_prefix=None,
+restore_callback_states_from_checkpoint=False,
+resume_from_checkpoint=None,
+resume_only_model=False,
+reward_adapters=[],
+reward_funcs=['external_format_and_accuracy_reward'],
+reward_model=None,
+reward_model_plugin=None,
+reward_model_revision=None,
+reward_model_type=None,
+reward_weights=None,
+rlhf_type=grpo,
+rope_scaling=None,
+router_aux_loss_coef=0.0,
+rpo_alpha=None,
+run_name=/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359,
+save_on_each_node=False,
+save_only_model=False,
+save_safetensors=True,
+save_steps=100.0,
+save_strategy=steps,
+save_total_limit=2,
+scale_rewards=True,
+seed=42,
+seq_kd=False,
+sequence_parallel_size=1,
+sft_alpha=0,
+shuffle_buffer_size=1000,
+simpo_gamma=1,
+skip_memory_metrics=True,
+sleep_level=0,
+soft_cache_length=None,
+soft_max_length=None,
+sortish_sampler=False,
+split_dataset_ratio=0.1,
+steps_per_generation=None,
+stop_words=[],
+stopping_strategy=first_exhausted,
+stream=False,
+streaming=False,
+strict=False,
+swanlab_exp_name=None,
+swanlab_lark_secret=None,
+swanlab_lark_webhook_url=None,
+swanlab_mode=cloud,
+swanlab_project=None,
+swanlab_token=<SWANLAB_TOKEN>,
+swanlab_workspace=None,
+sync_ref_model=False,
+system=None,
+target_modules=['all-linear'],
+target_parameters=None,
+target_regex=None,
+task_type=causal_lm,
+teacher_adapters=[],
+teacher_model=None,
+teacher_model_revision=None,
+teacher_model_type=None,
+temperature=1.0,
+template=internlm2,
+template_backend=swift,
+tensor_parallel_size=None,
+tf32=None,
+top_entropy_quantile=1.0,
+top_k=50,
+top_logprobs=None,
+top_p=0.85,
+torch_compile=False,
+torch_compile_backend=None,
+torch_compile_mode=None,
+torch_dtype=torch.bfloat16,
+torch_empty_cache_steps=None,
+torchdynamo=None,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+train_dataloader_shuffle=True,
+train_type=full,
+trainable_parameters=[],
+trainable_parameters_regex=None,
+truncation_strategy=left,
+tuner_backend=peft,
+undesirable_weight=1.0,
+use_async_engine=None,
+use_chat_template=True,
+use_cpu=False,
+use_dora=False,
+use_flash_ckpt=False,
+use_galore=False,
+use_hf=False,
+use_ipex=False,
+use_legacy_prediction_loop=False,
+use_liger_kernel=False,
+use_logits_to_keep=None,
+use_mps_device=False,
+use_rslora=False,
+use_swift_lora=False,
+use_vllm=False,
+val_dataset=[],
+val_dataset_shuffle=False,
+vera_d_initial=0.1,
+vera_dropout=0.0,
+vera_projection_prng_key=0,
+vera_rank=256,
+vf_coef=0.1,
+vit_gradient_checkpointing=None,
+vit_lr=None,
+vllm_data_parallel_size=1,
+vllm_disable_cascade_attn=False,
+vllm_disable_custom_all_reduce=True,
+vllm_enable_expert_parallel=False,
+vllm_enable_prefix_caching=True,
+vllm_enforce_eager=False,
+vllm_gpu_memory_utilization=0.9,
+vllm_limit_mm_per_prompt={},
+vllm_max_lora_rank=16,
+vllm_max_model_len=None,
+vllm_max_num_seqs=256,
+vllm_mode=colocate,
+vllm_pipeline_parallel_size=1,
+vllm_quantization=None,
+vllm_reasoning_parser=None,
+vllm_server_base_url=None,
+vllm_server_host=None,
+vllm_server_pass_dataset=False,
+vllm_server_port=[8000],
+vllm_server_timeout=240.0,
+vllm_tensor_parallel_size=1,
+vllm_use_async_engine=False,
+wandb_log_unique_prompts=None,
+warmup_ratio=0.05,
+warmup_steps=0,
+weight_decay=0.1,
+whiten_rewards=False,
+zero_hpz_partition_size=None,
+)
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150
+[INFO:swift] Successfully loaded /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150/args.json.
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150
+[INFO:swift] attn_impl: flash_attn
+[INFO:swift] model_kwargs: {'device_map': 'auto'}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:15<00:47, 15.74s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:31<00:31, 15.71s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:46<00:15, 15.55s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:55<00:00, 12.88s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:55<00:00, 13.90s/it]
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150
+[INFO:swift] attn_impl: flash_attn
+[INFO:swift] model_kwargs: {'device_map': 'auto'}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:01<00:03,  1.01s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:02<00:02,  1.07s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:03<00:01,  1.06s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.11it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.04it/s]
+[INFO:swift] model.hf_device_map: {'model.embed_tokens': 0, 'model.layers.0': 0, 'model.layers.1': 0, 'model.layers.2': 0, 'model.layers.3': 0, 'model.layers.4': 0, 'model.layers.5': 0, 'model.layers.6': 0, 'model.layers.7': 0, 'model.layers.8': 1, 'model.layers.9': 1, 'model.layers.10': 1, 'model.layers.11': 1, 'model.layers.12': 1, 'model.layers.13': 1, 'model.layers.14': 1, 'model.layers.15': 1, 'model.layers.16': 1, 'model.layers.17': 1, 'model.layers.18': 1, 'model.layers.19': 1, 'model.layers.20': 1, 'model.layers.21': 1, 'model.layers.22': 2, 'model.layers.23': 2, 'model.layers.24': 2, 'model.layers.25': 2, 'model.layers.26': 2, 'model.layers.27': 2, 'model.layers.28': 2, 'model.layers.29': 2, 'model.layers.30': 2, 'model.layers.31': 2, 'model.layers.32': 2, 'model.layers.33': 2, 'model.layers.34': 2, 'model.layers.35': 2, 'model.layers.36': 3, 'model.layers.37': 3, 'model.layers.38': 3, 'model.layers.39': 3, 'model.layers.40': 3, 'model.layers.41': 3, 'model.layers.42': 3, 'model.layers.43': 3, 'model.layers.44': 3, 'model.layers.45': 3, 'model.layers.46': 3, 'model.layers.47': 3, 'model.norm': 3, 'model.rotary_emb': 3, 'lm_head': 3}
+[INFO:swift] model_info: ModelInfo(model_type='internlm3', model_dir='/group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_sft4grpo_Swift/v0-20250926-150423/checkpoint-150', torch_dtype=torch.bfloat16, max_model_len=32768, quant_method=None, quant_bits=None, rope_scaling={'factor': 6.0, 'rope_type': 'dynamic'}, is_moe_model=False, config=InternLM3Config {
+  "architectures": [
+    "InternLM3ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "auto_map": {
+    "AutoConfig": "configuration_internlm3.InternLM3Config",
+    "AutoModel": "modeling_internlm3.InternLM3Model",
+    "AutoModelForCausalLM": "modeling_internlm3.InternLM3ForCausalLM"
+  },
+  "bias": false,
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "initializer_range": 0.02,
+  "intermediate_size": 10240,
+  "max_position_embeddings": 32768,
+  "model_type": "internlm3",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 48,
+  "num_key_value_heads": 2,
+  "pad_token_id": 2,
+  "qkv_bias": false,
+  "rms_norm_eps": 1e-05,
+  "rope_scaling": {
+    "factor": 6.0,
+    "rope_type": "dynamic"
+  },
+  "rope_theta": 50000000,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.52.4",
+  "use_cache": false,
+  "vocab_size": 128512
+}
+, task_type='causal_lm', num_labels=None)
+[INFO:swift] model.generation_config: GenerationConfig {
+  "bos_token_id": 1,
+  "do_sample": true,
+  "eos_token_id": [
+    2,
+    128131
+  ],
+  "max_new_tokens": 2048,
+  "pad_token_id": 2,
+  "top_p": 0.85
+}
+
+[INFO:swift] default_system: 'You are an AI assistant whose name is InternLM (书生·浦语).\n- InternLM (书生·浦语) is a conversational language model that is developed by Shanghai AI Laboratory (上海人工智能实验室). It is designed to be helpful, honest, and harmless.\n- InternLM (书生·浦语) can understand and communicate fluently in the language chosen by the user such as English and 中文.'
+[INFO:swift] max_length: 10240
+[INFO:swift] response_prefix: ''
+[INFO:swift] agent_template: react_en
+[INFO:swift] Start time of running main: 2025-09-26 16:25:04.763200
+[INFO:swift] swift.__version__: 3.9.0.dev0
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 2785 examples [00:00, 118370.30 examples/s]
+Map:   0%|          | 0/2785 [00:00<?, ? examples/s]Map: 100%|██████████| 2785/2785 [00:00<00:00, 216409.52 examples/s]
+Map:   0%|          | 0/2785 [00:00<?, ? examples/s]Map: 100%|██████████| 2785/2785 [00:00<00:00, 29914.35 examples/s]
+[INFO:swift] train_dataset: Dataset({
+    features: ['messages', 'question', 'thinking', 'solution'],
+    num_rows: 2507
+})
+[INFO:swift] val_dataset: Dataset({
+    features: ['messages', 'question', 'thinking', 'solution'],
+    num_rows: 278
+})
+[INFO:swift] The split dataset from the training set will be saved at: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359/val_dataset.jsonl.
+[INFO:swift] The RLHFArguments will be saved in: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359/args.json
+[INFO:swift] model: InternLM3ForCausalLM(
+  (model): InternLM3Model(
+    (embed_tokens): Embedding(128512, 4096, padding_idx=2)
+    (layers): ModuleList(
+      (0-47): 48 x InternLM3DecoderLayer(
+        (self_attn): InternLM3FlashAttention2(
+          (q_proj): Linear(in_features=4096, out_features=4096, bias=False)
+          (k_proj): Linear(in_features=4096, out_features=256, bias=False)
+          (v_proj): Linear(in_features=4096, out_features=256, bias=False)
+          (o_proj): Linear(in_features=4096, out_features=4096, bias=False)
+          (rotary_emb): InternLM3RotaryEmbedding()
+        )
+        (mlp): InternLM3MLP(
+          (gate_proj): Linear(in_features=4096, out_features=10240, bias=False)
+          (up_proj): Linear(in_features=4096, out_features=10240, bias=False)
+          (down_proj): Linear(in_features=10240, out_features=4096, bias=False)
+          (act_fn): SiLU()
+        )
+        (input_layernorm): InternLM3RMSNorm((4096,), eps=1e-05)
+        (post_attention_layernorm): InternLM3RMSNorm((4096,), eps=1e-05)
+      )
+    )
+    (norm): InternLM3RMSNorm((4096,), eps=1e-05)
+    (rotary_emb): InternLM3RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=4096, out_features=128512, bias=False)
+)
+[INFO:swift] model_parameter_info: InternLM3ForCausalLM: 8804.2414M Params (8804.2414M Trainable [100.0000%]), 0.0031M Buffers.
+INFO 09-26 16:25:06 __init__.py:190] Automatically detected platform cuda.
+/group/40048/zcharowang/Swift/ms-swift/swift/trainers/mixin.py:105: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `GRPOTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(
+Detected kernel version 5.4.241, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[2025-09-26 16:25:11,876] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[INFO:swift] use_reentrant: True
+Trainer.tokenizer is now deprecated. You should use Trainer.processing_class instead.
+[INFO:swift] The logging file will be saved in: /group/40048/zcharowang/Curiosity/Ckpt/Intern/Math_curious_grpo_Swift/v0-20250926-162359/logging.jsonl
+Train:   0%|          | 0/2506 [00:00<?, ?it/s]Train:   0%|          | 1/2506 [02:08<89:28:42, 128.59s/it]                                                           Train:   0%|          | 1/2506 [02:08<89:28:42, 128.59s/it]Train:   0%|          | 1/2506 [02:08<89:28:42, 128.59s/it]Train:   0%|          | 2/2506 [03:56<81:05:36, 116.59s/it]                                                           Train:   0%|          | 2/2506 [03:56<81:05:36, 116.59s/it]Train:   0%|          | 2/2506 [03:56<81:05:36, 116.59s/it]Train:   0%|          | 3/2506 [05:32<74:33:02, 107.22s/it]                                                           Train:   0%|          | 3/2506 [05:32<74:33:02, 107.22s/it]Train:   0%|          | 3/2506 [05:32<74:33:02, 107.22s/it]Train:   0%|          | 4/2506 [07:46<81:48:44, 117.72s/it]                                                           Train:   0%|          | 4/2506 [07:46<81:48:44, 117.72s/it]Train:   0%|          | 4/2506 [07:46<81:48:44, 117.72s/it]Train:   0%|          | 5/2506 [10:19<90:41:12, 130.54s/it]                                                           Train:   0%|          | 5/2506 [10:20<90:41:12, 130.54s/it]Train:   0%|          | 5/2506 [10:20<90:41:12, 130.54s/it]Train:   0%|          | 6/2506 [12:01<83:52:32, 120.78s/it]                                                           Train:   0%|          | 6/2506 [12:01<83:52:32, 120.78s/it]Train:   0%|          | 6/2506 [12:01<83:52:32, 120.78s/it]Train:   0%|          | 7/2506 [14:47<94:03:32, 135.50s/it]                                                           Train:   0%|          | 7/2506 [14:49<94:03:32, 135.50s/it]Train:   0%|          | 7/2506 [14:49<94:03:32, 135.50s/it]Train:   0%|          | 8/2506 [17:52<105:02:25, 151.38s/it]                                                            Train:   0%|          | 8/2506 [17:53<105:02:25, 151.38s/it]Train:   0%|          | 8/2506 [17:53<105:02:25, 151.38s/it]Train:   0%|          | 9/2506 [19:49<97:32:51, 140.64s/it]                                                            Train:   0%|          | 9/2506 [19:50<97:32:51, 140.64s/it]Train:   0%|          | 9/2506 [19:50<97:32:51, 140.64s/it]Train:   0%|          | 10/2506 [21:36<90:17:37, 130.23s/it]                                                            Train:   0%|          | 10/2506 [21:36<90:17:37, 130.23s/it]Train:   0%|          | 10/2506 [21:36<90:17:37, 130.23s/it]Train:   0%|          | 11/2506 [25:02<106:18:39, 153.39s/it]                                                             Train:   0%|          | 11/2506 [25:02<106:18:39, 153.39s/it]Train:   0%|          | 11/2506 [25:02<106:18:39, 153.39s/it]Train:   0%|          | 12/2506 [26:48<96:06:38, 138.73s/it]                                                             Train:   0%|          | 12/2506 [26:50<96:06:38, 138.73s/it]Train:   0%|          | 12/2506 [26:50<96:06:38, 138.73s/it]Train:   1%|          | 13/2506 [29:29<100:55:07, 145.73s/it]                                                             Train:   1%|          | 13/2506 [29:29<100:55:07, 145.73s/it]Train:   1%|          | 13/2506 [29:29<100:55:07, 145.73s/it]Train:   1%|          | 14/2506 [33:12<116:56:17, 168.93s/it]                                                             Train:   1%|          | 14/2506 [33:12<116:56:17, 168.93s/it]Train:   1%|          | 14/2506 [33:12<116:56:17, 168.93s/it]Train:   1%|          | 15/2506 [35:50<114:43:02, 165.79s/it]                                                             Train:   1%|          | 15/2506 [35:51<114:43:02, 165.79s/it]Train:   1%|          | 15/2506 [35:51<114:43:02, 165.79s/it]Train:   1%|          | 16/2506 [37:46<104:09:43, 150.60s/it]                                                             Train:   1%|          | 16/2506 [37:46<104:09:43, 150.60s/it]Train:   1%|          | 16/2506 [37:46<104:09:43, 150.60s/it]Train:   1%|          | 17/2506 [40:00<100:48:27, 145.80s/it]                                                             Train:   1%|          | 17/2506 [40:01<100:48:27, 145.80s/it]Train:   1%|          | 17/2506 [40:01<100:48:27, 145.80s/it]Train:   1%|          | 18/2506 [42:38<103:12:36, 149.34s/it]                                                             Train:   1%|          | 18/2506 [42:38<103:12:36, 149.34s/it]Train:   1%|          | 18/2506 [42:38<103:12:36, 149.34s/it]Train:   1%|          | 19/2506 [45:26<107:08:09, 155.08s/it]                                                             Train:   1%|          | 19/2506 [45:27<107:08:09, 155.08s/it]Train:   1%|          | 19/2506 [45:27<107:08:09, 155.08s/it]Train:   1%|          | 20/2506 [48:30<112:55:14, 163.52s/it]                                                             Train:   1%|          | 20/2506 [48:30<112:55:14, 163.52s/it]Train:   1%|          | 20/2506 [48:30<112:55:14, 163.52s/it]Train:   1%|          | 21/2506 [51:32<116:43:22, 169.10s/it]                                                             Train:   1%|          | 21/2506 [51:32<116:43:22, 169.10s/it]Train:   1%|          | 21/2506 [51:32<116:43:22, 169.10s/it]Train:   1%|          | 22/2506 [54:06<113:38:41, 164.70s/it]                                                             Train:   1%|          | 22/2506 [54:06<113:38:41, 164.70s/it]Train:   1%|          | 22/2506 [54:06<113:38:41, 164.70s/it]Train:   1%|          | 23/2506 [58:37<135:37:06, 196.63s/it]                                                             Train:   1%|          | 23/2506 [58:37<135:37:06, 196.63s/it]Train:   1%|          | 23/2506 [58:37<135:37:06, 196.63s/it]Train:   1%|          | 24/2506 [1:01:17<127:51:32, 185.45s/it]                                                               Train:   1%|          | 24/2506 [1:01:17<127:51:32, 185.45s/it]Train:   1%|          | 24/2506 [1:01:17<127:51:32, 185.45s/it]Train:   1%|          | 25/2506 [1:03:31<117:19:34, 170.24s/it]                                                               Train:   1%|          | 25/2506 [1:03:32<117:19:34, 170.24s/it]Train:   1%|          | 25/2506 [1:03:32<117:19:34, 170.24s/it]Train:   1%|          | 26/2506 [1:06:16<116:05:06, 168.51s/it]                                                               Train:   1%|          | 26/2506 [1:06:16<116:05:06, 168.51s/it]Train:   1%|          | 26/2506 [1:06:16<116:05:06, 168.51s/it]Train:   1%|          | 27/2506 [1:07:52<101:10:47, 146.93s/it]                                                               Train:   1%|          | 27/2506 [1:07:53<101:10:47, 146.93s/it]Train:   1%|          | 27/2506 [1:07:53<101:10:47, 146.93s/it]Train:   1%|          | 28/2506 [1:10:24<101:59:51, 148.18s/it]                                                               Train:   1%|          | 28/2506 [1:10:24<101:59:51, 148.18s/it]Train:   1%|          | 28/2506 [1:10:24<101:59:51, 148.18s/it]Train:   1%|          | 29/2506 [1:12:29<97:12:21, 141.28s/it]                                                               Train:   1%|          | 29/2506 [1:12:29<97:12:21, 141.28s/it]Train:   1%|          | 29/2506 [1:12:29<97:12:21, 141.28s/it]Train:   1%|          | 30/2506 [1:14:11<89:12:02, 129.69s/it]                                                              Train:   1%|          | 30/2506 [1:14:11<89:12:02, 129.69s/it]Train:   1%|          | 30/2506 [1:14:11<89:12:02, 129.69s/it]Train:   1%|          | 31/2506 [1:16:31<91:11:46, 132.65s/it]                                                              Train:   1%|          | 31/2506 [1:16:31<91:11:46, 132.65s/it]Train:   1%|          | 31/2506 [1:16:31<91:11:46, 132.65s/it]Train:   1%|▏         | 32/2506 [1:18:07<83:34:13, 121.61s/it]                                                              Train:   1%|▏         | 32/2506 [1:18:07<83:34:13, 121.61s/it]Train:   1%|▏         | 32/2506 [1:18:07<83:34:13, 121.61s/it]Train:   1%|▏         | 33/2506 [1:20:47<91:34:44, 133.31s/it]                                                              Train:   1%|▏         | 33/2506 [1:20:48<91:34:44, 133.31s/it]Train:   1%|▏         | 33/2506 [1:20:48<91:34:44, 133.31s/it]Train:   1%|▏         | 34/2506 [1:22:55<90:19:58, 131.55s/it]                                                              Train:   1%|▏         | 34/2506 [1:22:55<90:19:58, 131.55s/it]Train:   1%|▏         | 34/2506 [1:22:55<90:19:58, 131.55s/it]Train:   1%|▏         | 35/2506 [1:24:55<87:54:56, 128.08s/it]                                                              Train:   1%|▏         | 35/2506 [1:24:55<87:54:56, 128.08s/it]Train:   1%|▏         | 35/2506 [1:24:55<87:54:56, 128.08s/it]Train:   1%|▏         | 36/2506 [1:27:20<91:20:40, 133.13s/it]                                                              Train:   1%|▏         | 36/2506 [1:27:20<91:20:40, 133.13s/it]Train:   1%|▏         | 36/2506 [1:27:20<91:20:40, 133.13s/it]Train:   1%|▏         | 37/2506 [1:29:23<89:10:59, 130.04s/it]                                                              Train:   1%|▏         | 37/2506 [1:29:23<89:10:59, 130.04s/it]Train:   1%|▏         | 37/2506 [1:29:23<89:10:59, 130.04s/it]Train:   2%|▏         | 38/2506 [1:32:41<103:17:58, 150.68s/it]                                                               Train:   2%|▏         | 38/2506 [1:32:41<103:17:58, 150.68s/it]Train:   2%|▏         | 38/2506 [1:32:41<103:17:58, 150.68s/it]Train:   2%|▏         | 39/2506 [1:35:06<101:57:59, 148.80s/it]                                                               Train:   2%|▏         | 39/2506 [1:35:06<101:57:59, 148.80s/it]Train:   2%|▏         | 39/2506 [1:35:06<101:57:59, 148.80s/it]Train:   2%|▏         | 40/2506 [1:37:35<102:01:59, 148.95s/it]                                                               Train:   2%|▏         | 40/2506 [1:37:35<102:01:59, 148.95s/it]Train:   2%|▏         | 40/2506 [1:37:35<102:01:59, 148.95s/it]Train:   2%|▏         | 41/2506 [1:39:59<100:52:45, 147.33s/it]                                                               Train:   2%|▏         | 41/2506 [1:39:59<100:52:45, 147.33s/it]Train:   2%|▏         | 41/2506 [1:39:59<100:52:45, 147.33s/it]Train:   2%|▏         | 42/2506 [1:42:11<97:41:26, 142.73s/it]                                                               Train:   2%|▏         | 42/2506 [1:42:11<97:41:26, 142.73s/it]Train:   2%|▏         | 42/2506 [1:42:11<97:41:26, 142.73s/it]Train:   2%|▏         | 43/2506 [1:45:28<108:46:54, 159.00s/it]                                                               Train:   2%|▏         | 43/2506 [1:45:28<108:46:54, 159.00s/it]Train:   2%|▏         | 43/2506 [1:45:28<108:46:54, 159.00s/it]Train:   2%|▏         | 44/2506 [1:49:16<122:58:17, 179.81s/it]                                                               Train:   2%|▏         | 44/2506 [1:49:16<122:58:17, 179.81s/it]Train:   2%|▏         | 44/2506 [1:49:16<122:58:17, 179.81s/it]Train:   2%|▏         | 45/2506 [1:51:43<116:11:38, 169.97s/it]                                                               Train:   2%|▏         | 45/2506 [1:51:43<116:11:38, 169.97s/it]Train:   2%|▏         | 45/2506 [1:51:43<116:11:38, 169.97s/it]Train:   2%|▏         | 46/2506 [1:54:34<116:19:13, 170.23s/it]                                                               Train:   2%|▏         | 46/2506 [1:54:34<116:19:13, 170.23s/it]Train:   2%|▏         | 46/2506 [1:54:34<116:19:13, 170.23s/it]Train:   2%|▏         | 47/2506 [1:56:47<108:44:38, 159.20s/it]                                                               Train:   2%|▏         | 47/2506 [1:56:48<108:44:38, 159.20s/it]Train:   2%|▏         | 47/2506 [1:56:48<108:44:38, 159.20s/it]Train:   2%|▏         | 48/2506 [1:59:02<103:41:24, 151.87s/it]                                                               Train:   2%|▏         | 48/2506 [1:59:02<103:41:24, 151.87s/it]Train:   2%|▏         | 48/2506 [1:59:02<103:41:24, 151.87s/it]Train:   2%|▏         | 49/2506 [2:00:43<93:16:20, 136.66s/it]                                                               Train:   2%|▏         | 49/2506 [2:00:43<93:16:20, 136.66s/it]Train:   2%|▏         | 49/2506 [2:00:43<93:16:20, 136.66s/it]Train:   2%|▏         | 50/2506 [2:02:36<88:19:47, 129.47s/it]                                                              Train:   2%|▏         | 50/2506 [2:02:36<88:19:47, 129.47s/it]Train:   2%|▏         | 50/2506 [2:02:36<88:19:47, 129.47s/it]Train:   2%|▏         | 51/2506 [2:05:10<93:21:33, 136.90s/it]                                                              Train:   2%|▏         | 51/2506 [2:05:10<93:21:33, 136.90s/it]Train:   2%|▏         | 51/2506 [2:05:10<93:21:33, 136.90s/it]Train:   2%|▏         | 52/2506 [2:07:27<93:21:17, 136.95s/it]                                                              Train:   2%|▏         | 52/2506 [2:07:27<93:21:17, 136.95s/it]Train:   2%|▏         | 52/2506 [2:07:27<93:21:17, 136.95s/it]Train:   2%|▏         | 53/2506 [2:09:46<93:41:33, 137.50s/it]                                                              Train:   2%|▏         | 53/2506 [2:09:46<93:41:33, 137.50s/it]Train:   2%|▏         | 53/2506 [2:09:46<93:41:33, 137.50s/it]Train:   2%|▏         | 54/2506 [2:13:01<105:22:22, 154.71s/it]                                                               Train:   2%|▏         | 54/2506 [2:13:01<105:22:22, 154.71s/it]Train:   2%|▏         | 54/2506 [2:13:01<105:22:22, 154.71s/it]Train:   2%|▏         | 55/2506 [2:14:25<90:50:31, 133.43s/it]                                                               Train:   2%|▏         | 55/2506 [2:14:25<90:50:31, 133.43s/it]Train:   2%|▏         | 55/2506 [2:14:25<90:50:31, 133.43s/it]Train:   2%|▏         | 56/2506 [2:17:52<105:49:17, 155.49s/it]                                                               Train:   2%|▏         | 56/2506 [2:17:52<105:49:17, 155.49s/it]Train:   2%|▏         | 56/2506 [2:17:52<105:49:17, 155.49s/it]Train:   2%|▏         | 57/2506 [2:19:31<94:17:21, 138.60s/it]                                                               Train:   2%|▏         | 57/2506 [2:19:31<94:17:21, 138.60s/it]Train:   2%|▏         | 57/2506 [2:19:31<94:17:21, 138.60s/it]Train:   2%|▏         | 58/2506 [2:22:52<107:01:51, 157.40s/it]                                                               Train:   2%|▏         | 58/2506 [2:22:52<107:01:51, 157.40s/it]Train:   2%|▏         | 58/2506 [2:22:52<107:01:51, 157.40s/it]Train:   2%|▏         | 59/2506 [2:24:47<98:20:11, 144.67s/it]                                                               Train:   2%|▏         | 59/2506 [2:24:48<98:20:11, 144.67s/it]Train:   2%|▏         | 59/2506 [2:24:48<98:20:11, 144.67s/it]Train:   2%|▏         | 60/2506 [2:26:17<87:07:48, 128.24s/it]                                                              Train:   2%|▏         | 60/2506 [2:26:17<87:07:48, 128.24s/it]Train:   2%|▏         | 60/2506 [2:26:17<87:07:48, 128.24s/it]Train:   2%|▏         | 61/2506 [2:28:09<83:43:44, 123.28s/it]                                                              Train:   2%|▏         | 61/2506 [2:28:09<83:43:44, 123.28s/it]Train:   2%|▏         | 61/2506 [2:28:09<83:43:44, 123.28s/it]Train:   2%|▏         | 62/2506 [2:29:40<77:07:13, 113.60s/it]                                                              Train:   2%|▏         | 62/2506 [2:29:40<77:07:13, 113.60s/it]Train:   2%|▏         | 62/2506 [2:29:40<77:07:13, 113.60s/it]Train:   3%|▎         | 63/2506 [2:32:04<83:25:33, 122.94s/it]                                                              Train:   3%|▎         | 63/2506 [2:32:04<83:25:33, 122.94s/it]Train:   3%|▎         | 63/2506 [2:32:04<83:25:33, 122.94s/it]Train:   3%|▎         | 64/2506 [2:33:39<77:42:04, 114.55s/it]                                                              Train:   3%|▎         | 64/2506 [2:33:39<77:42:04, 114.55s/it]Train:   3%|▎         | 64/2506 [2:33:39<77:42:04, 114.55s/it]Train:   3%|▎         | 65/2506 [2:36:08<84:42:14, 124.92s/it]                                                              Train:   3%|▎         | 65/2506 [2:36:09<84:42:14, 124.92s/it]Train:   3%|▎         | 65/2506 [2:36:09<84:42:14, 124.92s/it]Train:   3%|▎         | 66/2506 [2:39:09<96:02:28, 141.70s/it]                                                              Train:   3%|▎         | 66/2506 [2:39:09<96:02:28, 141.70s/it]Train:   3%|▎         | 66/2506 [2:39:09<96:02:28, 141.70s/it]Train:   3%|▎         | 67/2506 [2:41:31<95:56:50, 141.62s/it]                                                              Train:   3%|▎         | 67/2506 [2:41:31<95:56:50, 141.62s/it]Train:   3%|▎         | 67/2506 [2:41:31<95:56:50, 141.62s/it]Train:   3%|▎         | 68/2506 [2:43:21<89:29:30, 132.15s/it]                                                              Train:   3%|▎         | 68/2506 [2:43:21<89:29:30, 132.15s/it]Train:   3%|▎         | 68/2506 [2:43:21<89:29:30, 132.15s/it]Train:   3%|▎         | 69/2506 [2:45:52<93:17:31, 137.81s/it]                                                              Train:   3%|▎         | 69/2506 [2:45:52<93:17:31, 137.81s/it]Train:   3%|▎         | 69/2506 [2:45:52<93:17:31, 137.81s/it]Train:   3%|▎         | 70/2506 [2:48:46<100:36:30, 148.68s/it]                                                               Train:   3%|▎         | 70/2506 [2:48:46<100:36:30, 148.68s/it]Train:   3%|▎         | 70/2506 [2:48:46<100:36:30, 148.68s/it]Train:   3%|▎         | 71/2506 [2:50:54<96:22:45, 142.49s/it]                                                               Train:   3%|▎         | 71/2506 [2:50:54<96:22:45, 142.49s/it]Train:   3%|▎         | 71/2506 [2:50:54<96:22:45, 142.49s/it]Train:   3%|▎         | 72/2506 [2:52:48<90:31:02, 133.88s/it]                                                              Train:   3%|▎         | 72/2506 [2:52:48<90:31:02, 133.88s/it]Train:   3%|▎         | 72/2506 [2:52:48<90:31:02, 133.88s/it]Train:   3%|▎         | 73/2506 [2:53:55<76:58:00, 113.88s/it]                                                              Train:   3%|▎         | 73/2506 [2:53:55<76:58:00, 113.88s/it]Train:   3%|▎         | 73/2506 [2:53:55<76:58:00, 113.88s/it]Train:   3%|▎         | 74/2506 [2:56:09<81:02:27, 119.96s/it]                                                              Train:   3%|▎         | 74/2506 [2:56:09<81:02:27, 119.96s/it]Train:   3%|▎         | 74/2506 [2:56:09<81:02:27, 119.96s/it]Train:   3%|▎         | 75/2506 [2:58:53<89:57:55, 133.23s/it]                                                              Train:   3%|▎         | 75/2506 [2:58:53<89:57:55, 133.23s/it]Train:   3%|▎         | 75/2506 [2:58:53<89:57:55, 133.23s/it]Train:   3%|▎         | 76/2506 [3:00:23<81:01:15, 120.03s/it]                                                              Train:   3%|▎         | 76/2506 [3:00:23<81:01:15, 120.03s/it]Train:   3%|▎         | 76/2506 [3:00:23<81:01:15, 120.03s/it]Train:   3%|▎         | 77/2506 [3:02:22<80:58:31, 120.01s/it]                                                              Train:   3%|▎         | 77/2506 [3:02:23<80:58:31, 120.01s/it]Train:   3%|▎         | 77/2506 [3:02:23<80:58:31, 120.01s/it]Train:   3%|▎         | 78/2506 [3:04:06<77:37:20, 115.09s/it]                                                              Train:   3%|▎         | 78/2506 [3:04:06<77:37:20, 115.09s/it]Train:   3%|▎         | 78/2506 [3:04:06<77:37:20, 115.09s/it]Train:   3%|▎         | 79/2506 [3:05:57<76:50:05, 113.97s/it]                                                              Train:   3%|▎         | 79/2506 [3:05:58<76:50:05, 113.97s/it]Train:   3%|▎         | 79/2506 [3:05:58<76:50:05, 113.97s/it]Train:   3%|▎         | 80/2506 [3:08:58<90:21:08, 134.08s/it]                                                              Train:   3%|▎         | 80/2506 [3:08:59<90:21:08, 134.08s/it]Train:   3%|▎         | 80/2506 [3:08:59<90:21:08, 134.08s/it]Train:   3%|▎         | 81/2506 [3:10:39<83:26:47, 123.88s/it]                                                              Train:   3%|▎         | 81/2506 [3:10:39<83:26:47, 123.88s/it]Train:   3%|▎         | 81/2506 [3:10:39<83:26:47, 123.88s/it]Train:   3%|▎         | 82/2506 [3:13:10<88:54:16, 132.04s/it]                                                              Train:   3%|▎         | 82/2506 [3:13:10<88:54:16, 132.04s/it]Train:   3%|▎         | 82/2506 [3:13:10<88:54:16, 132.04s/it]Train:   3%|▎         | 83/2506 [3:15:23<89:13:52, 132.58s/it]                                                              Train:   3%|▎         | 83/2506 [3:15:24<89:13:52, 132.58s/it]Train:   3%|▎         | 83/2506 [3:15:24<89:13:52, 132.58s/it]Train:   3%|▎         | 84/2506 [3:17:47<91:25:39, 135.90s/it]                                                              Train:   3%|▎         | 84/2506 [3:17:48<91:25:39, 135.90s/it]Train:   3%|▎         | 84/2506 [3:17:48<91:25:39, 135.90s/it]Train:   3%|▎         | 85/2506 [3:21:10<104:52:38, 155.95s/it]                                                               Train:   3%|▎         | 85/2506 [3:21:10<104:52:38, 155.95s/it]Train:   3%|▎         | 85/2506 [3:21:10<104:52:38, 155.95s/it]Train:   3%|▎         | 86/2506 [3:23:26<100:56:24, 150.16s/it]                                                               Train:   3%|▎         | 86/2506 [3:23:27<100:56:24, 150.16s/it]Train:   3%|▎         | 86/2506 [3:23:27<100:56:24, 150.16s/it]Train:   3%|▎         | 87/2506 [3:27:14<116:30:03, 173.38s/it]                                                               Train:   3%|▎         | 87/2506 [3:27:14<116:30:03, 173.38s/it]Train:   3%|▎         | 87/2506 [3:27:14<116:30:03, 173.38s/it]Train:   4%|▎         | 88/2506 [3:30:11<117:16:29, 174.60s/it]                                                               Train:   4%|▎         | 88/2506 [3:30:12<117:16:29, 174.60s/it]Train:   4%|▎         | 88/2506 [3:30:12<117:16:29, 174.60s/it]Train:   4%|▎         | 89/2506 [3:32:55<115:05:21, 171.42s/it]                                                               Train:   4%|▎         | 89/2506 [3:32:56<115:05:21, 171.42s/it]Train:   4%|▎         | 89/2506 [3:32:56<115:05:21, 171.42s/it]Train:   4%|▎         | 90/2506 [3:35:09<107:23:57, 160.03s/it]                                                               Train:   4%|▎         | 90/2506 [3:35:09<107:23:57, 160.03s/it]Train:   4%|▎         | 90/2506 [3:35:09<107:23:57, 160.03s/it]Train:   4%|▎         | 91/2506 [3:37:42<105:53:33, 157.85s/it]                                                               Train:   4%|▎         | 91/2506 [3:37:42<105:53:33, 157.85s/it]Train:   4%|▎         | 91/2506 [3:37:42<105:53:33, 157.85s/it]

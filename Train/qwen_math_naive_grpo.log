@@ -1,0 +1,658 @@
+nohup: ignoring input
+run sh: `/data/miniconda3/envs/env-3.10.6/bin/python3.10 /group/40048/zcharowang/Swift/ms-swift/swift/cli/rlhf.py --rlhf_type grpo --model /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75 --dataset /group/40048/zcharowang/Curiosity/Data/Train/v2/Math_grpo.jsonl --output_dir /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift --external_plugins ./reward.py --reward_funcs external_format_and_accuracy_reward --split_dataset_ratio 0.1 --train_type full --attn_impl flash_attn --max_length 10240 --max_completion_length 2048 --num_train_epochs 2 --learning_rate 1e-5 --per_device_train_batch_size 4 --per_device_eval_batch_size 4 --gradient_accumulation_steps 2 --num_generations 4 --save_steps 100 --save_total_limit 2 --logging_steps 1 --warmup_ratio 0.05 --dataloader_num_workers 4 --temperature 1.0 --top_p 0.85 --log_completions true`
+[INFO:swift] Successfully registered `/group/40048/zcharowang/Swift/ms-swift/swift/llm/dataset/data/dataset_info.json`.
+[INFO:swift] Setting args.remove_unused_columns: False
+[INFO:swift] Successfully imported external_plugins: ['./reward.py'].
+[INFO:swift] rank: -1, local_rank: -1, world_size: 1, local_world_size: 1
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75
+[INFO:swift] Successfully loaded /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75/args.json.
+[INFO:swift] Setting model_type: qwen2_5
+[INFO:swift] Setting torch_dtype: torch.bfloat16
+[INFO:swift] Setting args.lazy_tokenize: False
+[INFO:swift] output_dir: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854
+[INFO:swift] Global seed set to 42
+[INFO:swift] args: RLHFArguments(
+_n_gpu=-1,
+acc_strategy=token,
+accelerator_config={'dispatch_batches': False},
+adafactor=False,
+adalora_beta1=0.85,
+adalora_beta2=0.85,
+adalora_deltaT=1,
+adalora_init_r=12,
+adalora_orth_reg_weight=0.5,
+adalora_target_r=8,
+adalora_tfinal=0,
+adalora_tinit=0,
+adam_beta1=0.9,
+adam_beta2=0.95,
+adam_epsilon=1e-08,
+adapter_act=gelu,
+adapter_length=128,
+adapters=[],
+add_version=True,
+agent_template=None,
+aligner_lr=None,
+async_generate=False,
+attn_impl=flash_attn,
+auto_find_batch_size=False,
+average_tokens_across_devices=False,
+batch_eval_metrics=False,
+beta=0.04,
+bf16=True,
+bf16_full_eval=False,
+bnb_4bit_compute_dtype=torch.bfloat16,
+bnb_4bit_quant_storage=None,
+bnb_4bit_quant_type=nf4,
+bnb_4bit_use_double_quant=True,
+boft_block_num=0,
+boft_block_size=4,
+boft_dropout=0.0,
+boft_n_butterfly_factor=1,
+cached_dataset=[],
+center_rewards_coefficient=None,
+check_model=True,
+chord_enable_phi_function=False,
+chord_mu_decay_steps=None,
+chord_mu_peak=None,
+chord_mu_valley=None,
+chord_mu_warmup_steps=None,
+chord_sft_dataset=None,
+chord_sft_per_device_train_batch_size=None,
+ckpt_dir=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75,
+cliprange=0.2,
+cliprange_value=0.2,
+columns={},
+completion_length_limit_scope=per_round,
+cosine_max_len=None,
+cosine_max_len_value_correct=0.5,
+cosine_max_len_value_wrong=0.0,
+cosine_min_len_value_correct=1.0,
+cosine_min_len_value_wrong=-0.5,
+cpo_alpha=1.0,
+create_checkpoint_symlink=False,
+custom_dataset_info=[],
+custom_register_path=[],
+data_parallel_size=None,
+data_seed=42,
+dataloader_drop_last=False,
+dataloader_num_workers=4,
+dataloader_persistent_workers=False,
+dataloader_pin_memory=True,
+dataloader_prefetch_factor=None,
+dataset=['/group/40048/zcharowang/Curiosity/Data/Train/v2/Math_grpo.jsonl'],
+dataset_num_proc=1,
+dataset_shuffle=True,
+ddp_backend=None,
+ddp_broadcast_buffers=None,
+ddp_bucket_cap_mb=None,
+ddp_find_unused_parameters=None,
+ddp_timeout=18000000,
+debug=None,
+deepspeed=None,
+deepspeed_autotp_size=None,
+delta=None,
+desirable_weight=1.0,
+device_map=None,
+disable_tqdm=None,
+discopop_tau=0.05,
+do_eval=False,
+do_predict=False,
+do_train=False,
+download_mode=reuse_dataset_if_exists,
+ds3_gather_for_generation=True,
+dynamic_sample=False,
+early_stop_interval=None,
+enable_channel_loss=False,
+enable_dft_loss=False,
+epsilon=0.2,
+epsilon_high=None,
+eval_accumulation_steps=None,
+eval_dataset=[],
+eval_dataset_args=None,
+eval_delay=0,
+eval_do_concat_batches=True,
+eval_generation_config=None,
+eval_limit=None,
+eval_on_start=False,
+eval_steps=100.0,
+eval_strategy=steps,
+eval_use_evalscope=False,
+eval_use_gather_object=False,
+external_plugins=['./reward.py'],
+extra_eval_args=None,
+fourier_n_frequency=2000,
+fourier_scaling=300.0,
+fp16=False,
+fp16_backend=auto,
+fp16_full_eval=False,
+fp16_opt_level=O1,
+freeze_aligner=True,
+freeze_llm=False,
+freeze_parameters=[],
+freeze_parameters_ratio=0.0,
+freeze_parameters_regex=None,
+freeze_vit=True,
+fsdp=,
+fsdp_config=None,
+fsdp_min_num_params=0,
+fsdp_transformer_layer_cls_to_wrap=None,
+full_determinism=False,
+galore_cos_threshold=0.4,
+galore_gamma_proj=2,
+galore_optim_per_parameter=False,
+galore_proj_bits=4,
+galore_proj_group_size=256,
+galore_proj_quant=False,
+galore_proj_type=std,
+galore_quantization=False,
+galore_queue_size=5,
+galore_rank=128,
+galore_scale=1.0,
+galore_target_modules=None,
+galore_update_proj_gap=50,
+galore_with_embedding=False,
+gamma=1.0,
+gc_collect_after_offload=False,
+generation_batch_size=None,
+generation_config=None,
+generation_max_length=None,
+generation_num_beams=None,
+gpu_memory_utilization=None,
+gradient_accumulation_steps=2,
+gradient_checkpointing=True,
+gradient_checkpointing_kwargs=None,
+greater_is_better=False,
+group_by_length=False,
+half_precision_backend=auto,
+hqq_axis=None,
+hub_always_push=False,
+hub_model_id=None,
+hub_private_repo=None,
+hub_strategy=every_save,
+hub_token=<HUB_TOKEN>,
+ignore_args_error=False,
+ignore_data_skip=False,
+importance_sampling_level=token,
+include_for_metrics=[],
+include_inputs_for_metrics=False,
+include_num_input_tokens_seen=False,
+include_tokens_per_second=False,
+init_strategy=None,
+init_weights=True,
+interleave_prob=None,
+jit_mode_eval=False,
+kl_coef=0.05,
+label_names=None,
+label_smoothing=0,
+label_smoothing_factor=0.0,
+lam=0.95,
+lazy_tokenize=False,
+ld_alpha=None,
+learning_rate=1e-05,
+length_column_name=length,
+limit_mm_per_prompt=None,
+lisa_activated_layers=0,
+lisa_step_interval=20,
+llamapro_num_groups=None,
+llamapro_num_new_blocks=4,
+lmbda=0.5,
+load_args=False,
+load_best_model_at_end=False,
+load_data_args=False,
+load_from_cache_file=True,
+local_rank=-1,
+local_repo_path=None,
+local_rollout_forward_batch_size=64,
+log_completions=True,
+log_entropy=False,
+log_level=passive,
+log_level_replica=warning,
+log_on_each_node=True,
+logging_dir=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854/runs,
+logging_first_step=True,
+logging_nan_inf_filter=True,
+logging_steps=1,
+logging_strategy=steps,
+logprobs=False,
+lora_alpha=32,
+lora_bias=none,
+lora_dropout=0.05,
+lora_dtype=None,
+lora_ga_batch_size=2,
+lora_ga_direction=ArB2r,
+lora_ga_iters=2,
+lora_ga_max_length=1024,
+lora_ga_scale=stable,
+lora_ga_stable_gamma=16,
+lora_modules=[],
+lora_rank=8,
+lorap_lr_ratio=None,
+loss_scale=last_round,
+loss_type=grpo,
+loss_weights=None,
+lr_scheduler_kwargs=None,
+lr_scheduler_type=cosine,
+max_completion_length=2048,
+max_epochs=None,
+max_grad_norm=1.0,
+max_length=10240,
+max_memory={},
+max_model_len=None,
+max_new_tokens=2048,
+max_pixels=None,
+max_resample_times=3,
+max_steps=-1,
+max_turns=None,
+metric=None,
+metric_for_best_model=loss,
+missing_eos_penalty=None,
+model=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75,
+model_author=None,
+model_kwargs={},
+model_name=None,
+model_revision=None,
+model_type=qwen2_5,
+modules_to_save=[],
+move_model_batches=None,
+mp_parameters=,
+multi_turn_func=None,
+multi_turn_scheduler=None,
+neftune_noise_alpha=None,
+new_special_tokens=[],
+no_cuda=False,
+norm_bbox=None,
+num_beams=1,
+num_generations=4,
+num_iterations=1,
+num_labels=None,
+num_mini_batches=1,
+num_ppo_epochs=4,
+num_sample_generations=10,
+num_train_epochs=2.0,
+offload_model=False,
+offload_optimizer=False,
+optim=adamw_torch,
+optim_args=None,
+optim_target_modules=None,
+optimizer=None,
+output_dir=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854,
+overlong_filter=False,
+overwrite_output_dir=False,
+packing=False,
+packing_length=None,
+padding_free=False,
+padding_side=right,
+past_index=-1,
+per_device_eval_batch_size=4,
+per_device_train_batch_size=4,
+predict_with_generate=False,
+prediction_loss_only=False,
+problem_type=None,
+push_to_hub=False,
+push_to_hub_model_id=None,
+push_to_hub_organization=None,
+push_to_hub_token=<PUSH_TO_HUB_TOKEN>,
+quant_bits=None,
+quant_method=None,
+ray_scope=last,
+ref_adapters=[],
+ref_model=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75,
+ref_model_mixup_alpha=0.6,
+ref_model_revision=None,
+ref_model_sync_steps=512,
+ref_model_type=qwen2_5,
+reft_args=None,
+reft_intervention_type=LoreftIntervention,
+reft_layer_key=None,
+reft_layers=None,
+reft_rank=4,
+remove_unused_columns=False,
+repetition_max_penalty=-1.0,
+repetition_n_grams=3,
+repetition_penalty=1.0,
+report_to=['tensorboard'],
+response_length=2048,
+response_prefix=None,
+restore_callback_states_from_checkpoint=False,
+resume_from_checkpoint=None,
+resume_only_model=False,
+reward_adapters=[],
+reward_funcs=['external_format_and_accuracy_reward'],
+reward_model=None,
+reward_model_plugin=None,
+reward_model_revision=None,
+reward_model_type=None,
+reward_weights=None,
+rlhf_type=grpo,
+rope_scaling=None,
+router_aux_loss_coef=0.0,
+rpo_alpha=None,
+run_name=/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854,
+save_on_each_node=False,
+save_only_model=False,
+save_safetensors=True,
+save_steps=100.0,
+save_strategy=steps,
+save_total_limit=2,
+scale_rewards=True,
+seed=42,
+seq_kd=False,
+sequence_parallel_size=1,
+sft_alpha=0,
+shuffle_buffer_size=1000,
+simpo_gamma=1,
+skip_memory_metrics=True,
+sleep_level=0,
+soft_cache_length=None,
+soft_max_length=None,
+sortish_sampler=False,
+split_dataset_ratio=0.1,
+steps_per_generation=None,
+stop_words=[],
+stopping_strategy=first_exhausted,
+stream=False,
+streaming=False,
+strict=False,
+swanlab_exp_name=None,
+swanlab_lark_secret=None,
+swanlab_lark_webhook_url=None,
+swanlab_mode=cloud,
+swanlab_project=None,
+swanlab_token=<SWANLAB_TOKEN>,
+swanlab_workspace=None,
+sync_ref_model=False,
+system=None,
+target_modules=['all-linear'],
+target_parameters=None,
+target_regex=None,
+task_type=causal_lm,
+teacher_adapters=[],
+teacher_model=None,
+teacher_model_revision=None,
+teacher_model_type=None,
+temperature=1.0,
+template=qwen2_5,
+template_backend=swift,
+tensor_parallel_size=None,
+tf32=None,
+top_entropy_quantile=1.0,
+top_k=50,
+top_logprobs=None,
+top_p=0.85,
+torch_compile=False,
+torch_compile_backend=None,
+torch_compile_mode=None,
+torch_dtype=torch.bfloat16,
+torch_empty_cache_steps=None,
+torchdynamo=None,
+tpu_metrics_debug=False,
+tpu_num_cores=None,
+train_dataloader_shuffle=True,
+train_type=full,
+trainable_parameters=[],
+trainable_parameters_regex=None,
+truncation_strategy=left,
+tuner_backend=peft,
+undesirable_weight=1.0,
+use_async_engine=None,
+use_chat_template=True,
+use_cpu=False,
+use_dora=False,
+use_flash_ckpt=False,
+use_galore=False,
+use_hf=False,
+use_ipex=False,
+use_legacy_prediction_loop=False,
+use_liger_kernel=False,
+use_logits_to_keep=None,
+use_mps_device=False,
+use_rslora=False,
+use_swift_lora=False,
+use_vllm=False,
+val_dataset=[],
+val_dataset_shuffle=False,
+vera_d_initial=0.1,
+vera_dropout=0.0,
+vera_projection_prng_key=0,
+vera_rank=256,
+vf_coef=0.1,
+vit_gradient_checkpointing=None,
+vit_lr=None,
+vllm_data_parallel_size=1,
+vllm_disable_cascade_attn=False,
+vllm_disable_custom_all_reduce=True,
+vllm_enable_expert_parallel=False,
+vllm_enable_prefix_caching=True,
+vllm_enforce_eager=False,
+vllm_gpu_memory_utilization=0.9,
+vllm_limit_mm_per_prompt={},
+vllm_max_lora_rank=16,
+vllm_max_model_len=None,
+vllm_max_num_seqs=256,
+vllm_mode=colocate,
+vllm_pipeline_parallel_size=1,
+vllm_quantization=None,
+vllm_reasoning_parser=None,
+vllm_server_base_url=None,
+vllm_server_host=None,
+vllm_server_pass_dataset=False,
+vllm_server_port=[8000],
+vllm_server_timeout=240.0,
+vllm_tensor_parallel_size=1,
+vllm_use_async_engine=False,
+wandb_log_unique_prompts=None,
+warmup_ratio=0.05,
+warmup_steps=0,
+weight_decay=0.1,
+whiten_rewards=False,
+zero_hpz_partition_size=None,
+)
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75
+[INFO:swift] Successfully loaded /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75/args.json.
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75
+[INFO:swift] attn_impl: flash_attn
+[INFO:swift] model_kwargs: {'device_map': 'auto'}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:15<00:46, 15.38s/it]Loading checkpoint shards:  50%|█████     | 2/4 [00:30<00:30, 15.47s/it]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:44<00:14, 14.63s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:47<00:00, 10.17s/it]Loading checkpoint shards: 100%|██████████| 4/4 [00:47<00:00, 11.97s/it]
+[INFO:swift] Loading the model using model_dir: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75
+[INFO:swift] attn_impl: flash_attn
+[INFO:swift] model_kwargs: {'device_map': 'auto'}
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.02it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.04it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.07it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.54it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:03<00:00,  1.32it/s]
+[INFO:swift] model.hf_device_map: {'model.embed_tokens': 0, 'model.layers.0': 0, 'model.layers.1': 0, 'model.layers.2': 0, 'model.layers.3': 0, 'model.layers.4': 1, 'model.layers.5': 1, 'model.layers.6': 1, 'model.layers.7': 1, 'model.layers.8': 1, 'model.layers.9': 1, 'model.layers.10': 1, 'model.layers.11': 1, 'model.layers.12': 1, 'model.layers.13': 2, 'model.layers.14': 2, 'model.layers.15': 2, 'model.layers.16': 2, 'model.layers.17': 2, 'model.layers.18': 2, 'model.layers.19': 2, 'model.layers.20': 2, 'model.layers.21': 2, 'model.layers.22': 3, 'model.layers.23': 3, 'model.layers.24': 3, 'model.layers.25': 3, 'model.layers.26': 3, 'model.layers.27': 3, 'model.norm': 3, 'model.rotary_emb': 3, 'lm_head': 3}
+[INFO:swift] model_info: ModelInfo(model_type='qwen2_5', model_dir='/group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_sft4grpo_Swift/v0-20250911-143725/checkpoint-75', torch_dtype=torch.bfloat16, max_model_len=32768, quant_method=None, quant_bits=None, rope_scaling=None, is_moe_model=False, config=Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 151643,
+  "eos_token_id": 151645,
+  "hidden_act": "silu",
+  "hidden_size": 3584,
+  "initializer_range": 0.02,
+  "intermediate_size": 18944,
+  "max_position_embeddings": 32768,
+  "max_window_layers": 28,
+  "model_type": "qwen2",
+  "num_attention_heads": 28,
+  "num_hidden_layers": 28,
+  "num_key_value_heads": 4,
+  "pad_token_id": 151643,
+  "rms_norm_eps": 1e-06,
+  "rope_scaling": null,
+  "rope_theta": 1000000.0,
+  "sliding_window": 131072,
+  "tie_word_embeddings": false,
+  "torch_dtype": "bfloat16",
+  "transformers_version": "4.52.4",
+  "use_cache": false,
+  "use_sliding_window": false,
+  "vocab_size": 152064
+}
+, task_type='causal_lm', num_labels=None)
+[INFO:swift] model.generation_config: GenerationConfig {
+  "bos_token_id": 151643,
+  "do_sample": true,
+  "eos_token_id": [
+    151645,
+    151643
+  ],
+  "max_new_tokens": 2048,
+  "pad_token_id": 151643,
+  "top_p": 0.85
+}
+
+[INFO:swift] default_system: 'You are Qwen, created by Alibaba Cloud. You are a helpful assistant.'
+[INFO:swift] max_length: 10240
+[INFO:swift] response_prefix: ''
+[INFO:swift] agent_template: hermes
+[INFO:swift] Start time of running main: 2025-09-26 16:59:47.758888
+[INFO:swift] swift.__version__: 3.9.0.dev0
+[INFO:swift] train_dataset: Dataset({
+    features: ['messages', 'question', 'thinking', 'solution'],
+    num_rows: 2507
+})
+[INFO:swift] val_dataset: Dataset({
+    features: ['messages', 'question', 'thinking', 'solution'],
+    num_rows: 278
+})
+[INFO:swift] The split dataset from the training set will be saved at: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854/val_dataset.jsonl.
+[INFO:swift] The RLHFArguments will be saved in: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854/args.json
+[INFO:swift] model: Qwen2ForCausalLM(
+  (model): Qwen2Model(
+    (embed_tokens): Embedding(152064, 3584, padding_idx=151643)
+    (layers): ModuleList(
+      (0-27): 28 x Qwen2DecoderLayer(
+        (self_attn): Qwen2Attention(
+          (q_proj): Linear(in_features=3584, out_features=3584, bias=True)
+          (k_proj): Linear(in_features=3584, out_features=512, bias=True)
+          (v_proj): Linear(in_features=3584, out_features=512, bias=True)
+          (o_proj): Linear(in_features=3584, out_features=3584, bias=False)
+        )
+        (mlp): Qwen2MLP(
+          (gate_proj): Linear(in_features=3584, out_features=18944, bias=False)
+          (up_proj): Linear(in_features=3584, out_features=18944, bias=False)
+          (down_proj): Linear(in_features=18944, out_features=3584, bias=False)
+          (act_fn): SiLU()
+        )
+        (input_layernorm): Qwen2RMSNorm((3584,), eps=1e-06)
+        (post_attention_layernorm): Qwen2RMSNorm((3584,), eps=1e-06)
+      )
+    )
+    (norm): Qwen2RMSNorm((3584,), eps=1e-06)
+    (rotary_emb): Qwen2RotaryEmbedding()
+  )
+  (lm_head): Linear(in_features=3584, out_features=152064, bias=False)
+)
+[INFO:swift] model_parameter_info: Qwen2ForCausalLM: 7615.6165M Params (7615.6165M Trainable [100.0000%]), 0.0001M Buffers.
+INFO 09-26 16:59:49 __init__.py:190] Automatically detected platform cuda.
+/group/40048/zcharowang/Swift/ms-swift/swift/trainers/mixin.py:105: FutureWarning: `tokenizer` is deprecated and will be removed in version 5.0.0 for `GRPOTrainer.__init__`. Use `processing_class` instead.
+  super().__init__(
+Detected kernel version 5.4.241, which is below the recommended minimum of 5.5.0; this can cause the process to hang. It is recommended to upgrade the kernel to the minimum version or higher.
+[2025-09-26 16:59:54,101] [INFO] [real_accelerator.py:222:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[INFO:swift] use_reentrant: True
+Trainer.tokenizer is now deprecated. You should use Trainer.processing_class instead.
+[INFO:swift] The logging file will be saved in: /group/40048/zcharowang/Curiosity/Ckpt/Qwen/Math_naive_grpo_Swift/v1-20250926-165854/logging.jsonl
+Train:   0%|          | 0/2506 [00:00<?, ?it/s]Train:   0%|          | 1/2506 [00:54<38:11:29, 54.89s/it]                                                          Train:   0%|          | 1/2506 [00:54<38:11:29, 54.89s/it]Train:   0%|          | 1/2506 [00:54<38:11:29, 54.89s/it]Train:   0%|          | 2/2506 [01:34<31:50:41, 45.78s/it]                                                          Train:   0%|          | 2/2506 [01:34<31:50:41, 45.78s/it]Train:   0%|          | 2/2506 [01:34<31:50:41, 45.78s/it]Train:   0%|          | 3/2506 [02:04<26:47:29, 38.53s/it]                                                          Train:   0%|          | 3/2506 [02:04<26:47:29, 38.53s/it]Train:   0%|          | 3/2506 [02:04<26:47:29, 38.53s/it]Train:   0%|          | 4/2506 [03:23<38:02:19, 54.73s/it]                                                          Train:   0%|          | 4/2506 [03:24<38:02:19, 54.73s/it]Train:   0%|          | 4/2506 [03:24<38:02:19, 54.73s/it]Train:   0%|          | 5/2506 [04:57<47:54:55, 68.97s/it]                                                          Train:   0%|          | 5/2506 [04:58<47:54:55, 68.97s/it]Train:   0%|          | 5/2506 [04:58<47:54:55, 68.97s/it]Train:   0%|          | 6/2506 [05:31<39:27:57, 56.83s/it]                                                          Train:   0%|          | 6/2506 [05:31<39:27:57, 56.83s/it]Train:   0%|          | 6/2506 [05:31<39:27:57, 56.83s/it]Train:   0%|          | 7/2506 [08:17<64:14:58, 92.56s/it]                                                          Train:   0%|          | 7/2506 [08:17<64:14:58, 92.56s/it]Train:   0%|          | 7/2506 [08:17<64:14:58, 92.56s/it]Train:   0%|          | 8/2506 [10:18<70:32:42, 101.67s/it]                                                           Train:   0%|          | 8/2506 [10:18<70:32:42, 101.67s/it]Train:   0%|          | 8/2506 [10:18<70:32:42, 101.67s/it]Train:   0%|          | 9/2506 [11:32<64:29:27, 92.98s/it]                                                           Train:   0%|          | 9/2506 [11:32<64:29:27, 92.98s/it]Train:   0%|          | 9/2506 [11:32<64:29:27, 92.98s/it]Train:   0%|          | 10/2506 [14:23<81:08:08, 117.02s/it]                                                            Train:   0%|          | 10/2506 [14:23<81:08:08, 117.02s/it]Train:   0%|          | 10/2506 [14:23<81:08:08, 117.02s/it]Train:   0%|          | 11/2506 [16:04<77:42:23, 112.12s/it]                                                            Train:   0%|          | 11/2506 [16:04<77:42:23, 112.12s/it]Train:   0%|          | 11/2506 [16:04<77:42:23, 112.12s/it]Train:   0%|          | 12/2506 [16:47<63:07:54, 91.13s/it]                                                            Train:   0%|          | 12/2506 [16:47<63:07:54, 91.13s/it]Train:   0%|          | 12/2506 [16:47<63:07:54, 91.13s/it]Train:   1%|          | 13/2506 [17:30<52:58:12, 76.49s/it]                                                           Train:   1%|          | 13/2506 [17:30<52:58:12, 76.49s/it]Train:   1%|          | 13/2506 [17:30<52:58:12, 76.49s/it]Train:   1%|          | 14/2506 [19:43<64:45:44, 93.56s/it]                                                           Train:   1%|          | 14/2506 [19:43<64:45:44, 93.56s/it]Train:   1%|          | 14/2506 [19:43<64:45:44, 93.56s/it]Train:   1%|          | 15/2506 [20:58<60:58:23, 88.12s/it]                                                           Train:   1%|          | 15/2506 [20:58<60:58:23, 88.12s/it]Train:   1%|          | 15/2506 [20:58<60:58:23, 88.12s/it]Train:   1%|          | 16/2506 [21:59<55:19:50, 80.00s/it]                                                           Train:   1%|          | 16/2506 [22:00<55:19:50, 80.00s/it]Train:   1%|          | 16/2506 [22:00<55:19:50, 80.00s/it]Train:   1%|          | 17/2506 [23:13<54:02:04, 78.15s/it]                                                           Train:   1%|          | 17/2506 [23:13<54:02:04, 78.15s/it]Train:   1%|          | 17/2506 [23:13<54:02:04, 78.15s/it]Train:   1%|          | 18/2506 [24:14<50:24:02, 72.93s/it]                                                           Train:   1%|          | 18/2506 [24:14<50:24:02, 72.93s/it]Train:   1%|          | 18/2506 [24:14<50:24:02, 72.93s/it]Train:   1%|          | 19/2506 [26:59<69:31:04, 100.63s/it]                                                            Train:   1%|          | 19/2506 [26:59<69:31:04, 100.63s/it]Train:   1%|          | 19/2506 [26:59<69:31:04, 100.63s/it]Train:   1%|          | 20/2506 [28:36<68:45:34, 99.57s/it]                                                            Train:   1%|          | 20/2506 [28:36<68:45:34, 99.57s/it]Train:   1%|          | 20/2506 [28:36<68:45:34, 99.57s/it]Train:   1%|          | 21/2506 [30:17<68:56:22, 99.87s/it]                                                           Train:   1%|          | 21/2506 [30:17<68:56:22, 99.87s/it]Train:   1%|          | 21/2506 [30:17<68:56:22, 99.87s/it]Train:   1%|          | 22/2506 [31:26<62:31:48, 90.62s/it]                                                           Train:   1%|          | 22/2506 [31:26<62:31:48, 90.62s/it]Train:   1%|          | 22/2506 [31:26<62:31:48, 90.62s/it]Train:   1%|          | 23/2506 [33:39<71:18:23, 103.38s/it]                                                            Train:   1%|          | 23/2506 [33:39<71:18:23, 103.38s/it]Train:   1%|          | 23/2506 [33:39<71:18:23, 103.38s/it]Train:   1%|          | 24/2506 [35:59<78:47:02, 114.27s/it]                                                            Train:   1%|          | 24/2506 [35:59<78:47:02, 114.27s/it]Train:   1%|          | 24/2506 [35:59<78:47:02, 114.27s/it]Train:   1%|          | 25/2506 [36:25<60:32:25, 87.85s/it]                                                            Train:   1%|          | 25/2506 [36:25<60:32:25, 87.85s/it]Train:   1%|          | 25/2506 [36:25<60:32:25, 87.85s/it]Train:   1%|          | 26/2506 [37:25<54:52:06, 79.65s/it]                                                           Train:   1%|          | 26/2506 [37:25<54:52:06, 79.65s/it]Train:   1%|          | 26/2506 [37:25<54:52:06, 79.65s/it]Train:   1%|          | 27/2506 [38:00<45:27:26, 66.01s/it]                                                           Train:   1%|          | 27/2506 [38:00<45:27:26, 66.01s/it]Train:   1%|          | 27/2506 [38:00<45:27:26, 66.01s/it]Train:   1%|          | 28/2506 [39:00<44:11:25, 64.20s/it]                                                           Train:   1%|          | 28/2506 [39:00<44:11:25, 64.20s/it]Train:   1%|          | 28/2506 [39:00<44:11:25, 64.20s/it]Train:   1%|          | 29/2506 [40:09<45:12:28, 65.70s/it]                                                           Train:   1%|          | 29/2506 [40:09<45:12:28, 65.70s/it]Train:   1%|          | 29/2506 [40:09<45:12:28, 65.70s/it]Train:   1%|          | 30/2506 [40:47<39:29:00, 57.41s/it]                                                           Train:   1%|          | 30/2506 [40:47<39:29:00, 57.41s/it]Train:   1%|          | 30/2506 [40:47<39:29:00, 57.41s/it]Train:   1%|          | 31/2506 [41:21<34:39:28, 50.41s/it]                                                           Train:   1%|          | 31/2506 [41:21<34:39:28, 50.41s/it]Train:   1%|          | 31/2506 [41:21<34:39:28, 50.41s/it]Train:   1%|▏         | 32/2506 [41:50<30:17:58, 44.09s/it]                                                           Train:   1%|▏         | 32/2506 [41:50<30:17:58, 44.09s/it]Train:   1%|▏         | 32/2506 [41:50<30:17:58, 44.09s/it]Train:   1%|▏         | 33/2506 [42:53<34:13:11, 49.81s/it]                                                           Train:   1%|▏         | 33/2506 [42:54<34:13:11, 49.81s/it]Train:   1%|▏         | 33/2506 [42:54<34:13:11, 49.81s/it]Train:   1%|▏         | 34/2506 [43:48<35:17:10, 51.39s/it]                                                           Train:   1%|▏         | 34/2506 [43:49<35:17:10, 51.39s/it]Train:   1%|▏         | 34/2506 [43:49<35:17:10, 51.39s/it]Train:   1%|▏         | 35/2506 [44:28<32:46:36, 47.75s/it]                                                           Train:   1%|▏         | 35/2506 [44:28<32:46:36, 47.75s/it]Train:   1%|▏         | 35/2506 [44:28<32:46:36, 47.75s/it]Train:   1%|▏         | 36/2506 [45:55<40:56:19, 59.67s/it]                                                           Train:   1%|▏         | 36/2506 [45:55<40:56:19, 59.67s/it]Train:   1%|▏         | 36/2506 [45:55<40:56:19, 59.67s/it]Train:   1%|▏         | 37/2506 [47:08<43:35:24, 63.56s/it]                                                           Train:   1%|▏         | 37/2506 [47:08<43:35:24, 63.56s/it]Train:   1%|▏         | 37/2506 [47:08<43:35:24, 63.56s/it]Train:   2%|▏         | 38/2506 [48:44<50:20:17, 73.43s/it]                                                           Train:   2%|▏         | 38/2506 [48:44<50:20:17, 73.43s/it]Train:   2%|▏         | 38/2506 [48:44<50:20:17, 73.43s/it]Train:   2%|▏         | 39/2506 [50:32<57:24:49, 83.78s/it]                                                           Train:   2%|▏         | 39/2506 [50:32<57:24:49, 83.78s/it]Train:   2%|▏         | 39/2506 [50:32<57:24:49, 83.78s/it]Train:   2%|▏         | 40/2506 [51:18<49:28:11, 72.22s/it]                                                           Train:   2%|▏         | 40/2506 [51:18<49:28:11, 72.22s/it]Train:   2%|▏         | 40/2506 [51:18<49:28:11, 72.22s/it]Train:   2%|▏         | 41/2506 [52:18<47:02:13, 68.69s/it]                                                           Train:   2%|▏         | 41/2506 [52:18<47:02:13, 68.69s/it]Train:   2%|▏         | 41/2506 [52:18<47:02:13, 68.69s/it]Train:   2%|▏         | 42/2506 [53:16<44:53:45, 65.59s/it]                                                           Train:   2%|▏         | 42/2506 [53:16<44:53:45, 65.59s/it]Train:   2%|▏         | 42/2506 [53:16<44:53:45, 65.59s/it]Train:   2%|▏         | 43/2506 [55:41<61:03:52, 89.25s/it]                                                           Train:   2%|▏         | 43/2506 [55:41<61:03:52, 89.25s/it]Train:   2%|▏         | 43/2506 [55:41<61:03:52, 89.25s/it]Train:   2%|▏         | 44/2506 [57:12<61:24:56, 89.80s/it]                                                           Train:   2%|▏         | 44/2506 [57:12<61:24:56, 89.80s/it]Train:   2%|▏         | 44/2506 [57:12<61:24:56, 89.80s/it]Train:   2%|▏         | 45/2506 [58:20<57:00:34, 83.39s/it]                                                           Train:   2%|▏         | 45/2506 [58:20<57:00:34, 83.39s/it]Train:   2%|▏         | 45/2506 [58:20<57:00:34, 83.39s/it]Train:   2%|▏         | 46/2506 [59:35<55:16:52, 80.90s/it]                                                           Train:   2%|▏         | 46/2506 [59:35<55:16:52, 80.90s/it]Train:   2%|▏         | 46/2506 [59:35<55:16:52, 80.90s/it]Train:   2%|▏         | 47/2506 [1:00:40<51:55:47, 76.03s/it]                                                             Train:   2%|▏         | 47/2506 [1:00:40<51:55:47, 76.03s/it]Train:   2%|▏         | 47/2506 [1:00:40<51:55:47, 76.03s/it]Train:   2%|▏         | 48/2506 [1:02:58<64:40:54, 94.73s/it]                                                             Train:   2%|▏         | 48/2506 [1:02:59<64:40:54, 94.73s/it]Train:   2%|▏         | 48/2506 [1:02:59<64:40:54, 94.73s/it]Train:   2%|▏         | 49/2506 [1:03:36<52:57:28, 77.59s/it]                                                             Train:   2%|▏         | 49/2506 [1:03:36<52:57:28, 77.59s/it]Train:   2%|▏         | 49/2506 [1:03:36<52:57:28, 77.59s/it]Train:   2%|▏         | 50/2506 [1:04:22<46:27:29, 68.10s/it]                                                             Train:   2%|▏         | 50/2506 [1:04:22<46:27:29, 68.10s/it]Train:   2%|▏         | 50/2506 [1:04:22<46:27:29, 68.10s/it]Train:   2%|▏         | 51/2506 [1:05:38<48:03:19, 70.47s/it]                                                             Train:   2%|▏         | 51/2506 [1:05:38<48:03:19, 70.47s/it]Train:   2%|▏         | 51/2506 [1:05:38<48:03:19, 70.47s/it]Train:   2%|▏         | 52/2506 [1:07:07<51:44:37, 75.91s/it]                                                             Train:   2%|▏         | 52/2506 [1:07:07<51:44:37, 75.91s/it]Train:   2%|▏         | 52/2506 [1:07:07<51:44:37, 75.91s/it]Train:   2%|▏         | 53/2506 [1:08:08<48:47:31, 71.61s/it]                                                             Train:   2%|▏         | 53/2506 [1:08:08<48:47:31, 71.61s/it]Train:   2%|▏         | 53/2506 [1:08:08<48:47:31, 71.61s/it]Train:   2%|▏         | 54/2506 [1:09:33<51:32:09, 75.66s/it]                                                             Train:   2%|▏         | 54/2506 [1:09:33<51:32:09, 75.66s/it]Train:   2%|▏         | 54/2506 [1:09:33<51:32:09, 75.66s/it]Train:   2%|▏         | 55/2506 [1:10:01<41:45:14, 61.33s/it]                                                             Train:   2%|▏         | 55/2506 [1:10:01<41:45:14, 61.33s/it]Train:   2%|▏         | 55/2506 [1:10:01<41:45:14, 61.33s/it]Train:   2%|▏         | 56/2506 [1:12:36<60:47:06, 89.32s/it]                                                             Train:   2%|▏         | 56/2506 [1:12:36<60:47:06, 89.32s/it]Train:   2%|▏         | 56/2506 [1:12:36<60:47:06, 89.32s/it]Train:   2%|▏         | 57/2506 [1:13:29<53:27:28, 78.58s/it]                                                             Train:   2%|▏         | 57/2506 [1:13:29<53:27:28, 78.58s/it]Train:   2%|▏         | 57/2506 [1:13:29<53:27:28, 78.58s/it]Train:   2%|▏         | 58/2506 [1:15:19<59:48:39, 87.96s/it]                                                             Train:   2%|▏         | 58/2506 [1:15:19<59:48:39, 87.96s/it]Train:   2%|▏         | 58/2506 [1:15:19<59:48:39, 87.96s/it]Train:   2%|▏         | 59/2506 [1:15:55<49:06:13, 72.24s/it]                                                             Train:   2%|▏         | 59/2506 [1:15:55<49:06:13, 72.24s/it]Train:   2%|▏         | 59/2506 [1:15:55<49:06:13, 72.24s/it]Train:   2%|▏         | 60/2506 [1:16:38<43:09:51, 63.53s/it]                                                             Train:   2%|▏         | 60/2506 [1:16:38<43:09:51, 63.53s/it]Train:   2%|▏         | 60/2506 [1:16:38<43:09:51, 63.53s/it]Train:   2%|▏         | 61/2506 [1:17:40<42:50:13, 63.07s/it]                                                             Train:   2%|▏         | 61/2506 [1:17:40<42:50:13, 63.07s/it]Train:   2%|▏         | 61/2506 [1:17:40<42:50:13, 63.07s/it]Train:   2%|▏         | 62/2506 [1:18:08<35:38:07, 52.49s/it]                                                             Train:   2%|▏         | 62/2506 [1:18:08<35:38:07, 52.49s/it]Train:   2%|▏         | 62/2506 [1:18:08<35:38:07, 52.49s/it]Train:   3%|▎         | 63/2506 [1:19:18<39:15:56, 57.86s/it]                                                             Train:   3%|▎         | 63/2506 [1:19:18<39:15:56, 57.86s/it]Train:   3%|▎         | 63/2506 [1:19:18<39:15:56, 57.86s/it]Train:   3%|▎         | 64/2506 [1:19:50<34:03:37, 50.21s/it]                                                             Train:   3%|▎         | 64/2506 [1:19:51<34:03:37, 50.21s/it]Train:   3%|▎         | 64/2506 [1:19:51<34:03:37, 50.21s/it]Train:   3%|▎         | 65/2506 [1:21:09<39:43:37, 58.59s/it]                                                             Train:   3%|▎         | 65/2506 [1:21:09<39:43:37, 58.59s/it]Train:   3%|▎         | 65/2506 [1:21:09<39:43:37, 58.59s/it]Train:   3%|▎         | 66/2506 [1:22:55<49:26:58, 72.96s/it]                                                             Train:   3%|▎         | 66/2506 [1:22:55<49:26:58, 72.96s/it]Train:   3%|▎         | 66/2506 [1:22:55<49:26:58, 72.96s/it]Train:   3%|▎         | 67/2506 [1:24:19<51:45:05, 76.39s/it]                                                             Train:   3%|▎         | 67/2506 [1:24:20<51:45:05, 76.39s/it]Train:   3%|▎         | 67/2506 [1:24:20<51:45:05, 76.39s/it]Train:   3%|▎         | 68/2506 [1:26:35<63:49:56, 94.26s/it]                                                             Train:   3%|▎         | 68/2506 [1:26:36<63:49:56, 94.26s/it]Train:   3%|▎         | 68/2506 [1:26:36<63:49:56, 94.26s/it]Train:   3%|▎         | 69/2506 [1:27:43<58:21:08, 86.20s/it]                                                             Train:   3%|▎         | 69/2506 [1:27:43<58:21:08, 86.20s/it]Train:   3%|▎         | 69/2506 [1:27:43<58:21:08, 86.20s/it]Train:   3%|▎         | 70/2506 [1:29:26<61:43:23, 91.22s/it]                                                             Train:   3%|▎         | 70/2506 [1:29:26<61:43:23, 91.22s/it]Train:   3%|▎         | 70/2506 [1:29:26<61:43:23, 91.22s/it]Train:   3%|▎         | 71/2506 [1:31:44<71:15:49, 105.36s/it]                                                              Train:   3%|▎         | 71/2506 [1:31:44<71:15:49, 105.36s/it]Train:   3%|▎         | 71/2506 [1:31:44<71:15:49, 105.36s/it]Train:   3%|▎         | 72/2506 [1:32:32<59:31:35, 88.04s/it]                                                              Train:   3%|▎         | 72/2506 [1:32:32<59:31:35, 88.04s/it]Train:   3%|▎         | 72/2506 [1:32:32<59:31:35, 88.04s/it]Train:   3%|▎         | 73/2506 [1:33:01<47:39:25, 70.52s/it]                                                             Train:   3%|▎         | 73/2506 [1:33:01<47:39:25, 70.52s/it]Train:   3%|▎         | 73/2506 [1:33:01<47:39:25, 70.52s/it]Train:   3%|▎         | 74/2506 [1:34:14<47:59:19, 71.04s/it]                                                             Train:   3%|▎         | 74/2506 [1:34:14<47:59:19, 71.04s/it]Train:   3%|▎         | 74/2506 [1:34:14<47:59:19, 71.04s/it]Train:   3%|▎         | 75/2506 [1:35:48<52:43:36, 78.08s/it]                                                             Train:   3%|▎         | 75/2506 [1:35:48<52:43:36, 78.08s/it]Train:   3%|▎         | 75/2506 [1:35:48<52:43:36, 78.08s/it]Train:   3%|▎         | 76/2506 [1:36:23<43:57:06, 65.11s/it]                                                             Train:   3%|▎         | 76/2506 [1:36:23<43:57:06, 65.11s/it]Train:   3%|▎         | 76/2506 [1:36:23<43:57:06, 65.11s/it]Train:   3%|▎         | 77/2506 [1:37:13<40:52:31, 60.58s/it]                                                             Train:   3%|▎         | 77/2506 [1:37:13<40:52:31, 60.58s/it]Train:   3%|▎         | 77/2506 [1:37:13<40:52:31, 60.58s/it]Train:   3%|▎         | 78/2506 [1:38:01<38:24:36, 56.95s/it]                                                             Train:   3%|▎         | 78/2506 [1:38:02<38:24:36, 56.95s/it]Train:   3%|▎         | 78/2506 [1:38:02<38:24:36, 56.95s/it]Train:   3%|▎         | 79/2506 [1:39:03<39:17:53, 58.29s/it]                                                             Train:   3%|▎         | 79/2506 [1:39:03<39:17:53, 58.29s/it]Train:   3%|▎         | 79/2506 [1:39:03<39:17:53, 58.29s/it]Train:   3%|▎         | 80/2506 [1:40:41<47:17:02, 70.17s/it]                                                             Train:   3%|▎         | 80/2506 [1:40:41<47:17:02, 70.17s/it]Train:   3%|▎         | 80/2506 [1:40:41<47:17:02, 70.17s/it]Train:   3%|▎         | 81/2506 [1:41:17<40:28:16, 60.08s/it]                                                             Train:   3%|▎         | 81/2506 [1:41:17<40:28:16, 60.08s/it]Train:   3%|▎         | 81/2506 [1:41:17<40:28:16, 60.08s/it]Train:   3%|▎         | 82/2506 [1:42:30<42:59:18, 63.84s/it]                                                             Train:   3%|▎         | 82/2506 [1:42:30<42:59:18, 63.84s/it]Train:   3%|▎         | 82/2506 [1:42:30<42:59:18, 63.84s/it]Train:   3%|▎         | 83/2506 [1:43:45<45:14:51, 67.23s/it]                                                             Train:   3%|▎         | 83/2506 [1:43:45<45:14:51, 67.23s/it]Train:   3%|▎         | 83/2506 [1:43:45<45:14:51, 67.23s/it]Train:   3%|▎         | 84/2506 [1:45:21<51:01:28, 75.84s/it]                                                             Train:   3%|▎         | 84/2506 [1:45:21<51:01:28, 75.84s/it]Train:   3%|▎         | 84/2506 [1:45:21<51:01:28, 75.84s/it]Train:   3%|▎         | 85/2506 [1:47:28<61:19:42, 91.19s/it]                                                             Train:   3%|▎         | 85/2506 [1:47:28<61:19:42, 91.19s/it]Train:   3%|▎         | 85/2506 [1:47:28<61:19:42, 91.19s/it]Train:   3%|▎         | 86/2506 [1:48:16<52:31:55, 78.15s/it]                                                             Train:   3%|▎         | 86/2506 [1:48:16<52:31:55, 78.15s/it]Train:   3%|▎         | 86/2506 [1:48:16<52:31:55, 78.15s/it]Train:   3%|▎         | 87/2506 [1:50:21<62:05:05, 92.40s/it]                                                             Train:   3%|▎         | 87/2506 [1:50:21<62:05:05, 92.40s/it]Train:   3%|▎         | 87/2506 [1:50:21<62:05:05, 92.40s/it]Train:   4%|▎         | 88/2506 [1:52:06<64:33:40, 96.12s/it]                                                             Train:   4%|▎         | 88/2506 [1:52:06<64:33:40, 96.12s/it]Train:   4%|▎         | 88/2506 [1:52:06<64:33:40, 96.12s/it]Train:   4%|▎         | 89/2506 [1:53:59<67:49:36, 101.02s/it]                                                              Train:   4%|▎         | 89/2506 [1:53:59<67:49:36, 101.02s/it]Train:   4%|▎         | 89/2506 [1:53:59<67:49:36, 101.02s/it]Train:   4%|▎         | 90/2506 [1:55:04<60:35:01, 90.27s/it]                                                              Train:   4%|▎         | 90/2506 [1:55:04<60:35:01, 90.27s/it]Train:   4%|▎         | 90/2506 [1:55:04<60:35:01, 90.27s/it]Train:   4%|▎         | 91/2506 [1:56:26<58:53:33, 87.79s/it]                                                             Train:   4%|▎         | 91/2506 [1:56:26<58:53:33, 87.79s/it]Train:   4%|▎         | 91/2506 [1:56:26<58:53:33, 87.79s/it]Train:   4%|▎         | 92/2506 [1:58:25<65:06:50, 97.10s/it]                                                             Train:   4%|▎         | 92/2506 [1:58:25<65:06:50, 97.10s/it]Train:   4%|▎         | 92/2506 [1:58:25<65:06:50, 97.10s/it]Train:   4%|▎         | 93/2506 [2:00:32<71:07:21, 106.11s/it]                                                              Train:   4%|▎         | 93/2506 [2:00:32<71:07:21, 106.11s/it]Train:   4%|▎         | 93/2506 [2:00:32<71:07:21, 106.11s/it]Train:   4%|▍         | 94/2506 [2:01:04<56:14:37, 83.95s/it]                                                              Train:   4%|▍         | 94/2506 [2:01:04<56:14:37, 83.95s/it]Train:   4%|▍         | 94/2506 [2:01:04<56:14:37, 83.95s/it]Train:   4%|▍         | 95/2506 [2:02:23<55:11:19, 82.41s/it]                                                             Train:   4%|▍         | 95/2506 [2:02:23<55:11:19, 82.41s/it]Train:   4%|▍         | 95/2506 [2:02:23<55:11:19, 82.41s/it]Train:   4%|▍         | 96/2506 [2:04:42<66:35:54, 99.48s/it]                                                             Train:   4%|▍         | 96/2506 [2:04:42<66:35:54, 99.48s/it]Train:   4%|▍         | 96/2506 [2:04:42<66:35:54, 99.48s/it]Train:   4%|▍         | 97/2506 [2:05:44<59:03:44, 88.26s/it]                                                             Train:   4%|▍         | 97/2506 [2:05:44<59:03:44, 88.26s/it]Train:   4%|▍         | 97/2506 [2:05:44<59:03:44, 88.26s/it]Train:   4%|▍         | 98/2506 [2:06:30<50:29:16, 75.48s/it]                                                             Train:   4%|▍         | 98/2506 [2:06:30<50:29:16, 75.48s/it]Train:   4%|▍         | 98/2506 [2:06:30<50:29:16, 75.48s/it]Train:   4%|▍         | 99/2506 [2:07:36<48:29:24, 72.52s/it]                                                             Train:   4%|▍         | 99/2506 [2:07:36<48:29:24, 72.52s/it]Train:   4%|▍         | 99/2506 [2:07:36<48:29:24, 72.52s/it]Train:   4%|▍         | 100/2506 [2:08:46<47:57:35, 71.76s/it]                                                              Train:   4%|▍         | 100/2506 [2:08:46<47:57:35, 71.76s/it]Train:   4%|▍         | 100/2506 [2:08:46<47:57:35, 71.76s/it]{'loss': -1e-08, 'grad_norm': 1.71875, 'learning_rate': 8e-08, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 486.875, 'completions/min_length': 406.0, 'completions/max_length': 574.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '1/2506', 'percentage': '0.04%', 'elapsed_time': '54s', 'remaining_time': '1d 14h 13m 54s', 'memory(GiB)': 86.71, 'train_speed(iter/s)': 0.0182}
+{'loss': -1e-08, 'grad_norm': 1.5234375, 'learning_rate': 1.6e-07, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 362.375, 'completions/min_length': 234.0, 'completions/max_length': 459.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '2/2506', 'percentage': '0.08%', 'elapsed_time': '1m 34s', 'remaining_time': '1d 8h 49m 20s', 'memory(GiB)': 89.84, 'train_speed(iter/s)': 0.021191}
+{'loss': 8.23e-06, 'grad_norm': 0.00799561, 'learning_rate': 2.4e-07, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 252.25, 'completions/min_length': 162.0, 'completions/max_length': 370.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020536, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '3/2506', 'percentage': '0.12%', 'elapsed_time': '2m 4s', 'remaining_time': '1d 4h 48m 16s', 'memory(GiB)': 89.84, 'train_speed(iter/s)': 0.024138}
+{'loss': 7.33e-06, 'grad_norm': 1.1484375, 'learning_rate': 3.2e-07, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 655.75, 'completions/min_length': 313.0, 'completions/max_length': 942.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00018107, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '4/2506', 'percentage': '0.16%', 'elapsed_time': '3m 23s', 'remaining_time': '1d 11h 26m 33s', 'memory(GiB)': 106.17, 'train_speed(iter/s)': 0.019609}
+{'loss': 7.94e-06, 'grad_norm': 1.578125, 'learning_rate': 4e-07, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 566.75, 'completions/min_length': 241.0, 'completions/max_length': 1064.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00016464, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '5/2506', 'percentage': '0.20%', 'elapsed_time': '4m 58s', 'remaining_time': '1d 17h 25m 26s', 'memory(GiB)': 114.57, 'train_speed(iter/s)': 0.016771}
+{'loss': 5.94e-06, 'grad_norm': 0.00576782, 'learning_rate': 4.8e-07, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 198.125, 'completions/min_length': 129.0, 'completions/max_length': 392.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00015194, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.0, 'global_step/max_steps': '6/2506', 'percentage': '0.24%', 'elapsed_time': '5m 31s', 'remaining_time': '1d 14h 21m 30s', 'memory(GiB)': 114.57, 'train_speed(iter/s)': 0.018104}
+{'loss': 7.9e-06, 'grad_norm': 0.48242188, 'learning_rate': 5.6e-07, 'reward': 0.75, 'reward_std': 0.5, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.70710677, 'completions/mean_length': 613.0, 'completions/min_length': 151.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00018827, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '7/2506', 'percentage': '0.28%', 'elapsed_time': '8m 17s', 'remaining_time': '2d 1h 20m 8s', 'memory(GiB)': 120.6, 'train_speed(iter/s)': 0.01407}
+{'loss': 1.137e-05, 'grad_norm': 0.00720215, 'learning_rate': 6.3e-07, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 670.625, 'completions/min_length': 145.0, 'completions/max_length': 1443.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00028709, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '8/2506', 'percentage': '0.32%', 'elapsed_time': '10m 18s', 'remaining_time': '2d 5h 39m 44s', 'memory(GiB)': 120.6, 'train_speed(iter/s)': 0.012931}
+{'loss': 7.04e-06, 'grad_norm': 1.0234375, 'learning_rate': 7.1e-07, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 395.75, 'completions/min_length': 197.0, 'completions/max_length': 873.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00016745, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '9/2506', 'percentage': '0.36%', 'elapsed_time': '11m 32s', 'remaining_time': '2d 5h 22m 25s', 'memory(GiB)': 120.6, 'train_speed(iter/s)': 0.012995}
+{'loss': 6e-06, 'grad_norm': 0.890625, 'learning_rate': 7.9e-07, 'reward': 0.625, 'reward_std': 0.47871357, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.74402386, 'completions/mean_length': 652.75, 'completions/min_length': 264.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.0001271, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '10/2506', 'percentage': '0.40%', 'elapsed_time': '14m 23s', 'remaining_time': '2d 11h 51m 49s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011582}
+{'loss': 8.35e-06, 'grad_norm': 2.578125, 'learning_rate': 8.7e-07, 'reward': 0.625, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 501.625, 'completions/min_length': 160.0, 'completions/max_length': 1149.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002015, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '11/2506', 'percentage': '0.44%', 'elapsed_time': '16m 4s', 'remaining_time': '2d 12h 45m 46s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011406}
+{'loss': 8.16e-06, 'grad_norm': 2.125, 'learning_rate': 9.5e-07, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 262.875, 'completions/min_length': 151.0, 'completions/max_length': 442.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00019816, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '12/2506', 'percentage': '0.48%', 'elapsed_time': '16m 47s', 'remaining_time': '2d 10h 10m 0s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.01191}
+{'loss': 9.01e-06, 'grad_norm': 1.90625, 'learning_rate': 1.03e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 312.375, 'completions/min_length': 205.0, 'completions/max_length': 448.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00021561, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '13/2506', 'percentage': '0.52%', 'elapsed_time': '17m 30s', 'remaining_time': '2d 7h 57m 3s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.012377}
+{'loss': 6.66e-06, 'grad_norm': 1.359375, 'learning_rate': 1.11e-06, 'reward': 0.25, 'reward_std': 0.5, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.25, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 875.25, 'completions/min_length': 492.0, 'completions/max_length': 1394.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00015167, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '14/2506', 'percentage': '0.56%', 'elapsed_time': '19m 43s', 'remaining_time': '2d 10h 30m 41s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011831}
+{'loss': 8.21e-06, 'grad_norm': 1.1171875, 'learning_rate': 1.19e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 416.625, 'completions/min_length': 229.0, 'completions/max_length': 768.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00019482, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '15/2506', 'percentage': '0.60%', 'elapsed_time': '20m 58s', 'remaining_time': '2d 10h 4m 15s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011916}
+{'loss': 6.07e-06, 'grad_norm': 1.515625, 'learning_rate': 1.27e-06, 'reward': 0.625, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 562.625, 'completions/min_length': 452.0, 'completions/max_length': 673.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00014935, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '16/2506', 'percentage': '0.64%', 'elapsed_time': '21m 59s', 'remaining_time': '2d 9h 3m 41s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.012121}
+{'loss': 1.187e-05, 'grad_norm': 1.53125, 'learning_rate': 1.35e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 504.875, 'completions/min_length': 297.0, 'completions/max_length': 813.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00029349, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '17/2506', 'percentage': '0.68%', 'elapsed_time': '23m 13s', 'remaining_time': '2d 8h 41m 18s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.012196}
+{'loss': 8.72e-06, 'grad_norm': 0.00756836, 'learning_rate': 1.43e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 373.75, 'completions/min_length': 178.0, 'completions/max_length': 693.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020943, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.01, 'global_step/max_steps': '18/2506', 'percentage': '0.72%', 'elapsed_time': '24m 14s', 'remaining_time': '2d 7h 50m 58s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.012375}
+{'loss': 9.34e-06, 'grad_norm': 0.94921875, 'learning_rate': 1.51e-06, 'reward': 0.0, 'reward_std': 0.40824831, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 681.75, 'completions/min_length': 210.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00020773, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '19/2506', 'percentage': '0.76%', 'elapsed_time': '26m 59s', 'remaining_time': '2d 10h 53m 40s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.01173}
+{'loss': 9.45e-06, 'grad_norm': 0.00460815, 'learning_rate': 1.59e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 903.625, 'completions/min_length': 581.0, 'completions/max_length': 1286.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002352, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '20/2506', 'percentage': '0.80%', 'elapsed_time': '28m 36s', 'remaining_time': '2d 11h 16m 42s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011649}
+{'loss': 6.42e-06, 'grad_norm': 0.00318909, 'learning_rate': 1.67e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 1115.375, 'completions/min_length': 700.0, 'completions/max_length': 1475.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00015402, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '21/2506', 'percentage': '0.84%', 'elapsed_time': '30m 17s', 'remaining_time': '2d 11h 44m 17s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011555}
+{'loss': 1.082e-05, 'grad_norm': 2.40625, 'learning_rate': 1.75e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 514.125, 'completions/min_length': 170.0, 'completions/max_length': 778.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00026374, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '22/2506', 'percentage': '0.88%', 'elapsed_time': '31m 26s', 'remaining_time': '2d 11h 9m 56s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011662}
+{'loss': 7.28e-06, 'grad_norm': 1.90625, 'learning_rate': 1.83e-06, 'reward': 0.375, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 1046.5, 'completions/min_length': 478.0, 'completions/max_length': 1916.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00017449, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '23/2506', 'percentage': '0.92%', 'elapsed_time': '33m 39s', 'remaining_time': '2d 12h 33m 48s', 'memory(GiB)': 124.4, 'train_speed(iter/s)': 0.011388}
+{'loss': 1.012e-05, 'grad_norm': 2.453125, 'learning_rate': 1.9e-06, 'reward': 0.125, 'reward_std': 0.7673887, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.83452296, 'completions/mean_length': 941.25, 'completions/min_length': 261.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.25, 'kl': 0.00021742, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '24/2506', 'percentage': '0.96%', 'elapsed_time': '35m 59s', 'remaining_time': '2d 14h 1m 45s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.011115}
+{'loss': 1.166e-05, 'grad_norm': 2.78125, 'learning_rate': 1.98e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 236.75, 'completions/min_length': 145.0, 'completions/max_length': 316.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00030549, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '25/2506', 'percentage': '1.00%', 'elapsed_time': '36m 25s', 'remaining_time': '2d 12h 14m 45s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.011439}
+{'loss': 9.21e-06, 'grad_norm': 0.00592041, 'learning_rate': 2.06e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 400.125, 'completions/min_length': 170.0, 'completions/max_length': 791.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00022145, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '26/2506', 'percentage': '1.04%', 'elapsed_time': '37m 25s', 'remaining_time': '2d 11h 30m 33s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.011576}
+{'loss': 8.81e-06, 'grad_norm': 0.00750732, 'learning_rate': 2.14e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 245.25, 'completions/min_length': 126.0, 'completions/max_length': 489.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00022292, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '27/2506', 'percentage': '1.08%', 'elapsed_time': '38m 0s', 'remaining_time': '2d 10h 9m 14s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.011841}
+{'loss': 9.97e-06, 'grad_norm': 2.40625, 'learning_rate': 2.22e-06, 'reward': 0.625, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 491.375, 'completions/min_length': 254.0, 'completions/max_length': 688.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002483, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '28/2506', 'percentage': '1.12%', 'elapsed_time': '39m 0s', 'remaining_time': '2d 9h 31m 44s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.011965}
+{'loss': 8.23e-06, 'grad_norm': 0.00836182, 'learning_rate': 2.3e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 400.5, 'completions/min_length': 184.0, 'completions/max_length': 746.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020055, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '29/2506', 'percentage': '1.16%', 'elapsed_time': '40m 9s', 'remaining_time': '2d 9h 9m 54s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012036}
+{'loss': 8.46e-06, 'grad_norm': 0.00567627, 'learning_rate': 2.38e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 395.875, 'completions/min_length': 289.0, 'completions/max_length': 522.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020396, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '30/2506', 'percentage': '1.20%', 'elapsed_time': '40m 47s', 'remaining_time': '2d 8h 6m 34s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012258}
+{'loss': 7.73e-06, 'grad_norm': 1.4140625, 'learning_rate': 2.46e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 303.25, 'completions/min_length': 187.0, 'completions/max_length': 428.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00018974, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.02, 'global_step/max_steps': '31/2506', 'percentage': '1.24%', 'elapsed_time': '41m 21s', 'remaining_time': '2d 7h 1m 59s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012492}
+{'loss': 1.111e-05, 'grad_norm': 2.734375, 'learning_rate': 2.54e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 237.25, 'completions/min_length': 142.0, 'completions/max_length': 336.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00026355, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '32/2506', 'percentage': '1.28%', 'elapsed_time': '41m 50s', 'remaining_time': '2d 5h 55m 19s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012745}
+{'loss': 1.058e-05, 'grad_norm': 0.01220703, 'learning_rate': 2.62e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 483.0, 'completions/min_length': 140.0, 'completions/max_length': 897.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00026425, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '33/2506', 'percentage': '1.32%', 'elapsed_time': '42m 54s', 'remaining_time': '2d 5h 34m 56s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.01282}
+{'loss': 7.61e-06, 'grad_norm': 1.515625, 'learning_rate': 2.7e-06, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 529.375, 'completions/min_length': 403.0, 'completions/max_length': 687.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00019509, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '34/2506', 'percentage': '1.36%', 'elapsed_time': '43m 49s', 'remaining_time': '2d 5h 5m 49s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012932}
+{'loss': 1.299e-05, 'grad_norm': 0.00915527, 'learning_rate': 2.78e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 340.125, 'completions/min_length': 215.0, 'completions/max_length': 505.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00032245, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '35/2506', 'percentage': '1.40%', 'elapsed_time': '44m 28s', 'remaining_time': '2d 4h 19m 46s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013117}
+{'loss': 1.007e-05, 'grad_norm': 0.00692749, 'learning_rate': 2.86e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 638.5, 'completions/min_length': 150.0, 'completions/max_length': 1168.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00024558, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '36/2506', 'percentage': '1.44%', 'elapsed_time': '45m 55s', 'remaining_time': '2d 4h 31m 19s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013063}
+{'loss': 9.17e-06, 'grad_norm': 0.00509644, 'learning_rate': 2.94e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 724.375, 'completions/min_length': 385.0, 'completions/max_length': 998.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00022067, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '37/2506', 'percentage': '1.48%', 'elapsed_time': '47m 8s', 'remaining_time': '2d 4h 25m 42s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013081}
+{'loss': 8.48e-06, 'grad_norm': 1.1640625, 'learning_rate': 3.02e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 469.5, 'completions/min_length': 161.0, 'completions/max_length': 1357.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020819, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '38/2506', 'percentage': '1.52%', 'elapsed_time': '48m 44s', 'remaining_time': '2d 4h 46m 4s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012992}
+{'loss': 7.67e-06, 'grad_norm': 0.00775146, 'learning_rate': 3.1e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 609.0, 'completions/min_length': 130.0, 'completions/max_length': 1534.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00019177, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '39/2506', 'percentage': '1.56%', 'elapsed_time': '50m 32s', 'remaining_time': '2d 5h 17m 27s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012859}
+{'loss': 9.09e-06, 'grad_norm': 1.8828125, 'learning_rate': 3.17e-06, 'reward': 0.5, 'reward_std': 0.57735026, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 508.875, 'completions/min_length': 344.0, 'completions/max_length': 604.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002312, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '40/2506', 'percentage': '1.60%', 'elapsed_time': '51m 18s', 'remaining_time': '2d 4h 42m 44s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012995}
+{'loss': 9.99e-06, 'grad_norm': 2.234375, 'learning_rate': 3.25e-06, 'reward': 0.5, 'reward_std': 0.5, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 521.0, 'completions/min_length': 193.0, 'completions/max_length': 899.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00025463, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '41/2506', 'percentage': '1.64%', 'elapsed_time': '52m 18s', 'remaining_time': '2d 4h 24m 55s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013063}
+{'loss': 1e-05, 'grad_norm': 2.109375, 'learning_rate': 3.33e-06, 'reward': 0.375, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 502.125, 'completions/min_length': 258.0, 'completions/max_length': 782.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00024079, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '42/2506', 'percentage': '1.68%', 'elapsed_time': '53m 16s', 'remaining_time': '2d 4h 5m 53s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013138}
+{'loss': 1.115e-05, 'grad_norm': 0.9921875, 'learning_rate': 3.41e-06, 'reward': 0.0, 'reward_std': 0.40824831, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 1010.25, 'completions/min_length': 459.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00024664, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.03, 'global_step/max_steps': '43/2506', 'percentage': '1.72%', 'elapsed_time': '55m 41s', 'remaining_time': '2d 5h 9m 51s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012869}
+{'loss': 7.2e-06, 'grad_norm': 0.00558472, 'learning_rate': 3.49e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 644.875, 'completions/min_length': 196.0, 'completions/max_length': 1325.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00017639, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '44/2506', 'percentage': '1.76%', 'elapsed_time': '57m 12s', 'remaining_time': '2d 5h 21m 2s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012819}
+{'loss': 1.353e-05, 'grad_norm': 1.3125, 'learning_rate': 3.57e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 515.0, 'completions/min_length': 236.0, 'completions/max_length': 927.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00033978, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '45/2506', 'percentage': '1.80%', 'elapsed_time': '58m 20s', 'remaining_time': '2d 5h 11m 0s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012854}
+{'loss': 9.72e-06, 'grad_norm': 0.00592041, 'learning_rate': 3.65e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 542.5, 'completions/min_length': 311.0, 'completions/max_length': 1013.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00023144, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '46/2506', 'percentage': '1.84%', 'elapsed_time': '59m 35s', 'remaining_time': '2d 5h 7m 17s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012864}
+{'loss': 7.49e-06, 'grad_norm': 1.03125, 'learning_rate': 3.73e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 497.0, 'completions/min_length': 224.0, 'completions/max_length': 788.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0001713, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '47/2506', 'percentage': '1.88%', 'elapsed_time': '1h 0m 40s', 'remaining_time': '2d 4h 54m 34s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.01291}
+{'loss': 8.73e-06, 'grad_norm': 1.5390625, 'learning_rate': 3.81e-06, 'reward': 0.25, 'reward_std': 0.5, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.25, 'rewards/FormatAndAccuracyRewardORM/std': 0.70710677, 'completions/mean_length': 661.375, 'completions/min_length': 185.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00020733, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '48/2506', 'percentage': '1.92%', 'elapsed_time': '1h 2m 59s', 'remaining_time': '2d 5h 45m 17s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012702}
+{'loss': 1.42e-05, 'grad_norm': 0.01104736, 'learning_rate': 3.89e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 278.125, 'completions/min_length': 104.0, 'completions/max_length': 528.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0003608, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '49/2506', 'percentage': '1.96%', 'elapsed_time': '1h 3m 36s', 'remaining_time': '2d 5h 9m 37s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012839}
+{'loss': 1.31e-05, 'grad_norm': 1.328125, 'learning_rate': 3.97e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 390.625, 'completions/min_length': 293.0, 'completions/max_length': 562.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00031303, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '50/2506', 'percentage': '2.00%', 'elapsed_time': '1h 4m 22s', 'remaining_time': '2d 4h 42m 9s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012945}
+{'loss': 6.86e-06, 'grad_norm': 0.71875, 'learning_rate': 4.05e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 636.125, 'completions/min_length': 432.0, 'completions/max_length': 1028.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00017163, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '51/2506', 'percentage': '2.04%', 'elapsed_time': '1h 5m 38s', 'remaining_time': '2d 4h 39m 52s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012949}
+{'loss': 9.19e-06, 'grad_norm': 1.359375, 'learning_rate': 4.13e-06, 'reward': 0.5, 'reward_std': 0.5, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 668.125, 'completions/min_length': 217.0, 'completions/max_length': 1172.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002172, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '52/2506', 'percentage': '2.08%', 'elapsed_time': '1h 7m 7s', 'remaining_time': '2d 4h 47m 31s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012912}
+{'loss': 2.123e-05, 'grad_norm': 2.25, 'learning_rate': 4.21e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 417.0, 'completions/min_length': 118.0, 'completions/max_length': 766.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00045316, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '53/2506', 'percentage': '2.11%', 'elapsed_time': '1h 8m 8s', 'remaining_time': '2d 4h 33m 58s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012962}
+{'loss': 1.095e-05, 'grad_norm': 1.1015625, 'learning_rate': 4.29e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 839.0, 'completions/min_length': 458.0, 'completions/max_length': 1036.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00026555, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '54/2506', 'percentage': '2.15%', 'elapsed_time': '1h 9m 33s', 'remaining_time': '2d 4h 38m 44s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012938}
+{'loss': 1.147e-05, 'grad_norm': 0.01019287, 'learning_rate': 4.37e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 276.875, 'completions/min_length': 199.0, 'completions/max_length': 344.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00027764, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '55/2506', 'percentage': '2.19%', 'elapsed_time': '1h 10m 1s', 'remaining_time': '2d 4h 0m 44s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.01309}
+{'loss': 1.303e-05, 'grad_norm': 0.90625, 'learning_rate': 4.44e-06, 'reward': 0.5, 'reward_std': 0.40824831, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.75592893, 'completions/mean_length': 721.0, 'completions/min_length': 276.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00030226, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.04, 'global_step/max_steps': '56/2506', 'percentage': '2.23%', 'elapsed_time': '1h 12m 36s', 'remaining_time': '2d 4h 56m 31s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012855}
+{'loss': 2.19e-05, 'grad_norm': 0.01208496, 'learning_rate': 4.52e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 333.875, 'completions/min_length': 163.0, 'completions/max_length': 708.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00051566, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '57/2506', 'percentage': '2.27%', 'elapsed_time': '1h 13m 29s', 'remaining_time': '2d 4h 37m 50s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012925}
+{'loss': 9.3e-06, 'grad_norm': 0.00473022, 'learning_rate': 4.6e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 947.0, 'completions/min_length': 540.0, 'completions/max_length': 1577.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0002151, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '58/2506', 'percentage': '2.31%', 'elapsed_time': '1h 15m 19s', 'remaining_time': '2d 4h 59m 24s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012833}
+{'loss': 8.14e-06, 'grad_norm': 0.006073, 'learning_rate': 4.68e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 408.125, 'completions/min_length': 342.0, 'completions/max_length': 477.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00020303, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '59/2506', 'percentage': '2.35%', 'elapsed_time': '1h 15m 55s', 'remaining_time': '2d 4h 28m 48s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.012952}
+{'loss': 9.72e-06, 'grad_norm': 0.00714111, 'learning_rate': 4.76e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 435.75, 'completions/min_length': 309.0, 'completions/max_length': 570.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00023793, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '60/2506', 'percentage': '2.39%', 'elapsed_time': '1h 16m 38s', 'remaining_time': '2d 4h 4m 25s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013048}
+{'loss': 1.658e-05, 'grad_norm': 1.40625, 'learning_rate': 4.84e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 430.75, 'completions/min_length': 119.0, 'completions/max_length': 873.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00043163, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '61/2506', 'percentage': '2.43%', 'elapsed_time': '1h 17m 40s', 'remaining_time': '2d 3h 53m 22s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013089}
+{'loss': 1.156e-05, 'grad_norm': 0.0100708, 'learning_rate': 4.92e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 241.125, 'completions/min_length': 134.0, 'completions/max_length': 312.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00029616, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '62/2506', 'percentage': '2.47%', 'elapsed_time': '1h 18m 8s', 'remaining_time': '2d 3h 20m 10s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013224}
+{'loss': 1.017e-05, 'grad_norm': 1.03125, 'learning_rate': 5e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 560.5, 'completions/min_length': 243.0, 'completions/max_length': 960.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00025726, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '63/2506', 'percentage': '2.51%', 'elapsed_time': '1h 19m 18s', 'remaining_time': '2d 3h 15m 31s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013239}
+{'loss': 7.535e-05, 'grad_norm': 3.40625, 'learning_rate': 5.08e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 227.125, 'completions/min_length': 124.0, 'completions/max_length': 390.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00169141, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '64/2506', 'percentage': '2.55%', 'elapsed_time': '1h 19m 51s', 'remaining_time': '2d 2h 46m 49s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013358}
+{'loss': 2.156e-05, 'grad_norm': 1.90625, 'learning_rate': 5.16e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 580.75, 'completions/min_length': 238.0, 'completions/max_length': 1127.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00044745, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '65/2506', 'percentage': '2.59%', 'elapsed_time': '1h 21m 9s', 'remaining_time': '2d 2h 47m 37s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013349}
+{'loss': 1.466e-05, 'grad_norm': 0.00680542, 'learning_rate': 5.24e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 640.875, 'completions/min_length': 393.0, 'completions/max_length': 1543.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00033917, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '66/2506', 'percentage': '2.63%', 'elapsed_time': '1h 22m 55s', 'remaining_time': '2d 3h 5m 49s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013265}
+{'loss': 1.077e-05, 'grad_norm': 0.00534058, 'learning_rate': 5.32e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 808.0, 'completions/min_length': 469.0, 'completions/max_length': 1230.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00026233, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '67/2506', 'percentage': '2.67%', 'elapsed_time': '1h 24m 20s', 'remaining_time': '2d 3h 10m 1s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013241}
+{'loss': 1.116e-05, 'grad_norm': 0.68359375, 'learning_rate': 5.4e-06, 'reward': 0.5, 'reward_std': 0.40824831, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.75592893, 'completions/mean_length': 660.375, 'completions/min_length': 359.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00024989, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.05, 'global_step/max_steps': '68/2506', 'percentage': '2.71%', 'elapsed_time': '1h 26m 36s', 'remaining_time': '2d 3h 44m 52s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013087}
+{'loss': 3.326e-05, 'grad_norm': 1.265625, 'learning_rate': 5.48e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 488.75, 'completions/min_length': 144.0, 'completions/max_length': 791.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00077445, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '69/2506', 'percentage': '2.75%', 'elapsed_time': '1h 27m 43s', 'remaining_time': '2d 3h 38m 18s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013109}
+{'loss': 3.689e-05, 'grad_norm': 1.53125, 'learning_rate': 5.56e-06, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 829.375, 'completions/min_length': 274.0, 'completions/max_length': 1434.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00095352, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '70/2506', 'percentage': '2.79%', 'elapsed_time': '1h 29m 26s', 'remaining_time': '2d 3h 52m 29s', 'memory(GiB)': 128.31, 'train_speed(iter/s)': 0.013044}
+{'loss': 1.996e-05, 'grad_norm': 0.89453125, 'learning_rate': 5.63e-06, 'reward': 0.5, 'reward_std': 0.40824831, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.75592893, 'completions/mean_length': 846.25, 'completions/min_length': 425.0, 'completions/max_length': 2049.0, 'completions/clipped_ratio': 0.125, 'kl': 0.00051393, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '71/2506', 'percentage': '2.83%', 'elapsed_time': '1h 31m 44s', 'remaining_time': '2d 4h 26m 28s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012898}
+{'loss': 2.175e-05, 'grad_norm': 1.6875, 'learning_rate': 5.71e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 380.125, 'completions/min_length': 248.0, 'completions/max_length': 599.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0005525, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '72/2506', 'percentage': '2.87%', 'elapsed_time': '1h 32m 32s', 'remaining_time': '2d 4h 8m 20s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012967}
+{'loss': 3.173e-05, 'grad_norm': 2.765625, 'learning_rate': 5.79e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 211.875, 'completions/min_length': 129.0, 'completions/max_length': 392.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00078119, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '73/2506', 'percentage': '2.91%', 'elapsed_time': '1h 33m 1s', 'remaining_time': '2d 3h 40m 40s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013078}
+{'loss': 1.986e-05, 'grad_norm': 1.8984375, 'learning_rate': 5.87e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 497.125, 'completions/min_length': 247.0, 'completions/max_length': 1000.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00044738, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '74/2506', 'percentage': '2.95%', 'elapsed_time': '1h 34m 14s', 'remaining_time': '2d 3h 37m 5s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013088}
+{'loss': 1.95e-05, 'grad_norm': 0.640625, 'learning_rate': 5.95e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 841.0, 'completions/min_length': 430.0, 'completions/max_length': 1367.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00048612, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '75/2506', 'percentage': '2.99%', 'elapsed_time': '1h 35m 48s', 'remaining_time': '2d 3h 45m 36s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013046}
+{'loss': 3.993e-05, 'grad_norm': 1.546875, 'learning_rate': 6.03e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 294.75, 'completions/min_length': 182.0, 'completions/max_length': 394.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00099332, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '76/2506', 'percentage': '3.03%', 'elapsed_time': '1h 36m 23s', 'remaining_time': '2d 3h 22m 2s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013141}
+{'loss': 3.345e-05, 'grad_norm': 1.328125, 'learning_rate': 6.11e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 475.0, 'completions/min_length': 197.0, 'completions/max_length': 645.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00083475, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '77/2506', 'percentage': '3.07%', 'elapsed_time': '1h 37m 13s', 'remaining_time': '2d 3h 7m 3s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013199}
+{'loss': 3.885e-05, 'grad_norm': 0.0201416, 'learning_rate': 6.19e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 291.125, 'completions/min_length': 146.0, 'completions/max_length': 622.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00084225, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '78/2506', 'percentage': '3.11%', 'elapsed_time': '1h 38m 2s', 'remaining_time': '2d 2h 51m 38s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013261}
+{'loss': 2.317e-05, 'grad_norm': 1.2109375, 'learning_rate': 6.27e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 539.125, 'completions/min_length': 318.0, 'completions/max_length': 793.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00057705, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '79/2506', 'percentage': '3.15%', 'elapsed_time': '1h 39m 3s', 'remaining_time': '2d 2h 43m 13s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013292}
+{'loss': 1.626e-05, 'grad_norm': 1.203125, 'learning_rate': 6.35e-06, 'reward': 0.5, 'reward_std': 0.57735026, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 954.75, 'completions/min_length': 687.0, 'completions/max_length': 1306.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00039345, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '80/2506', 'percentage': '3.19%', 'elapsed_time': '1h 40m 41s', 'remaining_time': '2d 2h 53m 24s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013242}
+{'loss': 4.493e-05, 'grad_norm': 1.5078125, 'learning_rate': 6.43e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 320.75, 'completions/min_length': 221.0, 'completions/max_length': 519.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00109484, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.06, 'global_step/max_steps': '81/2506', 'percentage': '3.23%', 'elapsed_time': '1h 41m 17s', 'remaining_time': '2d 2h 32m 43s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013327}
+{'loss': 1.747e-05, 'grad_norm': 0.65234375, 'learning_rate': 6.51e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 837.875, 'completions/min_length': 668.0, 'completions/max_length': 1007.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00044391, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '82/2506', 'percentage': '3.27%', 'elapsed_time': '1h 42m 30s', 'remaining_time': '2d 2h 30m 16s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013332}
+{'loss': 3.607e-05, 'grad_norm': 1.90625, 'learning_rate': 6.59e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 447.375, 'completions/min_length': 320.0, 'completions/max_length': 742.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00084403, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '83/2506', 'percentage': '3.31%', 'elapsed_time': '1h 43m 45s', 'remaining_time': '2d 2h 29m 4s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013332}
+{'loss': 4.734e-05, 'grad_norm': 1.2109375, 'learning_rate': 6.67e-06, 'reward': 0.375, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 586.875, 'completions/min_length': 314.0, 'completions/max_length': 1138.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00110596, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '84/2506', 'percentage': '3.35%', 'elapsed_time': '1h 45m 21s', 'remaining_time': '2d 2h 37m 53s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013288}
+{'loss': 2.172e-05, 'grad_norm': 0.8515625, 'learning_rate': 6.75e-06, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 1017.375, 'completions/min_length': 455.0, 'completions/max_length': 1666.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00043211, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '85/2506', 'percentage': '3.39%', 'elapsed_time': '1h 47m 28s', 'remaining_time': '2d 3h 1m 12s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013181}
+{'loss': 8.619e-05, 'grad_norm': 1.2421875, 'learning_rate': 6.83e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 357.5, 'completions/min_length': 186.0, 'completions/max_length': 572.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00211224, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '86/2506', 'percentage': '3.43%', 'elapsed_time': '1h 48m 16s', 'remaining_time': '2d 2h 46m 44s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013238}
+{'loss': 2.689e-05, 'grad_norm': 1.53125, 'learning_rate': 6.9e-06, 'reward': 0.25, 'reward_std': 0.5, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.25, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 917.5, 'completions/min_length': 348.0, 'completions/max_length': 1670.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0006398, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '87/2506', 'percentage': '3.47%', 'elapsed_time': '1h 50m 21s', 'remaining_time': '2d 3h 8m 41s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013138}
+{'loss': 4.736e-05, 'grad_norm': 0.01556396, 'learning_rate': 6.98e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 740.5, 'completions/min_length': 399.0, 'completions/max_length': 1355.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00116797, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '88/2506', 'percentage': '3.51%', 'elapsed_time': '1h 52m 6s', 'remaining_time': '2d 3h 20m 33s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013082}
+{'loss': 5.329e-05, 'grad_norm': 1.796875, 'learning_rate': 7.06e-06, 'reward': 0.375, 'reward_std': 0.53867513, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.375, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 644.5, 'completions/min_length': 272.0, 'completions/max_length': 1451.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00124963, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '89/2506', 'percentage': '3.55%', 'elapsed_time': '1h 53m 59s', 'remaining_time': '2d 3h 35m 35s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013013}
+{'loss': 6.89e-05, 'grad_norm': 1.1875, 'learning_rate': 7.14e-06, 'reward': 0.875, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.875, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 445.5, 'completions/min_length': 270.0, 'completions/max_length': 884.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00172206, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '90/2506', 'percentage': '3.59%', 'elapsed_time': '1h 55m 4s', 'remaining_time': '2d 3h 29m 5s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013035}
+{'loss': 7.181e-05, 'grad_norm': 0.79296875, 'learning_rate': 7.22e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 594.25, 'completions/min_length': 218.0, 'completions/max_length': 1104.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00188829, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '91/2506', 'percentage': '3.63%', 'elapsed_time': '1h 56m 26s', 'remaining_time': '2d 3h 30m 9s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.013025}
+{'loss': 7.075e-05, 'grad_norm': 0.02563477, 'learning_rate': 7.3e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 594.25, 'completions/min_length': 154.0, 'completions/max_length': 1532.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00154977, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '92/2506', 'percentage': '3.67%', 'elapsed_time': '1h 58m 25s', 'remaining_time': '2d 3h 47m 16s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012948}
+{'loss': 3.506e-05, 'grad_norm': 0.671875, 'learning_rate': 7.38e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 1105.25, 'completions/min_length': 692.0, 'completions/max_length': 1594.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00088829, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.07, 'global_step/max_steps': '93/2506', 'percentage': '3.71%', 'elapsed_time': '2h 0m 32s', 'remaining_time': '2d 4h 7m 33s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012859}
+{'loss': 0.00012709, 'grad_norm': 0.04394531, 'learning_rate': 7.46e-06, 'reward': 1.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 1.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 208.25, 'completions/min_length': 89.0, 'completions/max_length': 357.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00334037, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '94/2506', 'percentage': '3.75%', 'elapsed_time': '2h 1m 4s', 'remaining_time': '2d 3h 46m 47s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012939}
+{'loss': 7.678e-05, 'grad_norm': 0.0324707, 'learning_rate': 7.54e-06, 'reward': 0.0, 'reward_std': 0.0, 'frac_reward_zero_std': 1.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.0, 'rewards/FormatAndAccuracyRewardORM/std': 0.0, 'completions/mean_length': 502.0, 'completions/min_length': 155.0, 'completions/max_length': 1072.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0014728, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '95/2506', 'percentage': '3.79%', 'elapsed_time': '2h 2m 23s', 'remaining_time': '2d 3h 46m 8s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012937}
+{'loss': 6.679e-05, 'grad_norm': 0.7578125, 'learning_rate': 7.62e-06, 'reward': 0.125, 'reward_std': 0.25, 'frac_reward_zero_std': 0.75, 'rewards/FormatAndAccuracyRewardORM/mean': 0.125, 'rewards/FormatAndAccuracyRewardORM/std': 0.35355338, 'completions/mean_length': 1135.125, 'completions/min_length': 669.0, 'completions/max_length': 1929.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00153579, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '96/2506', 'percentage': '3.83%', 'elapsed_time': '2h 4m 42s', 'remaining_time': '2d 4h 10m 48s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012829}
+{'loss': 0.00019188, 'grad_norm': 3.421875, 'learning_rate': 7.7e-06, 'reward': 0.625, 'reward_std': 0.25, 'frac_reward_zero_std': 0.25, 'rewards/FormatAndAccuracyRewardORM/mean': 0.625, 'rewards/FormatAndAccuracyRewardORM/std': 0.51754922, 'completions/mean_length': 473.5, 'completions/min_length': 135.0, 'completions/max_length': 790.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00395821, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '97/2506', 'percentage': '3.87%', 'elapsed_time': '2h 5m 44s', 'remaining_time': '2d 4h 2m 56s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012856}
+{'loss': 0.00022077, 'grad_norm': 1.890625, 'learning_rate': 7.78e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 346.375, 'completions/min_length': 222.0, 'completions/max_length': 554.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00537658, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '98/2506', 'percentage': '3.91%', 'elapsed_time': '2h 6m 30s', 'remaining_time': '2d 3h 48m 29s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012911}
+{'loss': 8.109e-05, 'grad_norm': 1.171875, 'learning_rate': 7.86e-06, 'reward': 0.75, 'reward_std': 0.28867513, 'frac_reward_zero_std': 0.5, 'rewards/FormatAndAccuracyRewardORM/mean': 0.75, 'rewards/FormatAndAccuracyRewardORM/std': 0.46291006, 'completions/mean_length': 621.5, 'completions/min_length': 476.0, 'completions/max_length': 852.0, 'completions/clipped_ratio': 0.0, 'kl': 0.0019562, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '99/2506', 'percentage': '3.95%', 'elapsed_time': '2h 7m 36s', 'remaining_time': '2d 3h 42m 24s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012931}
+{'loss': 0.00011557, 'grad_norm': 0.03442383, 'learning_rate': 7.94e-06, 'reward': 0.5, 'reward_std': 0.0, 'frac_reward_zero_std': 0.0, 'rewards/FormatAndAccuracyRewardORM/mean': 0.5, 'rewards/FormatAndAccuracyRewardORM/std': 0.53452247, 'completions/mean_length': 568.0, 'completions/min_length': 216.0, 'completions/max_length': 1301.0, 'completions/clipped_ratio': 0.0, 'kl': 0.00238337, 'clip_ratio/low_mean': 0.0, 'clip_ratio/low_min': 0.0, 'clip_ratio/high_mean': 0.0, 'clip_ratio/high_max': 0.0, 'clip_ratio/region_mean': 0.0, 'epoch': 0.08, 'global_step/max_steps': '100/2506', 'percentage': '3.99%', 'elapsed_time': '2h 8m 46s', 'remaining_time': '2d 3h 38m 10s', 'memory(GiB)': 132.27, 'train_speed(iter/s)': 0.012943}
+/group/40048/zcharowang/Swift/ms-swift/swift/trainers/rlhf_trainer/grpo_trainer.py:1002: UserWarning: std(): degrees of freedom is <= 0. Correction should be strictly less than the reduction factor (input numel divided by output numel). (Triggered internally at ../aten/src/ATen/native/ReduceOps.cpp:1823.)
+  is_std_zero = torch.isclose(rewards.std(dim=0), torch.zeros_like(rewards.std(dim=0)))
+
+Val:   0%|          | 0/278 [00:00<?, ?it/s]Val:   1%|          | 2/278 [00:27<1:04:14, 13.97s/it]Val:   1%|          | 3/278 [01:04<1:47:55, 23.55s/it]Val:   1%|▏         | 4/278 [01:30<1:50:30, 24.20s/it]Val:   2%|▏         | 5/278 [01:40<1:28:35, 19.47s/it]Val:   2%|▏         | 6/278 [01:59<1:27:22, 19.27s/it]Val:   3%|▎         | 7/278 [02:21<1:30:24, 20.01s/it]Val:   3%|▎         | 8/278 [03:06<2:05:53, 27.97s/it]Val:   3%|▎         | 9/278 [03:14<1:38:05, 21.88s/it]Val:   4%|▎         | 10/278 [03:47<1:51:59, 25.07s/it]Val:   4%|▍         | 11/278 [05:16<3:18:16, 44.56s/it]Val:   4%|▍         | 12/278 [05:42<2:53:07, 39.05s/it]Val:   5%|▍         | 13/278 [06:31<3:06:21, 42.19s/it]Val:   5%|▌         | 14/278 [06:49<2:32:20, 34.62s/it]Val:   5%|▌         | 15/278 [07:20<2:27:45, 33.71s/it]Val:   6%|▌         | 16/278 [07:59<2:33:31, 35.16s/it]Val:   6%|▌         | 17/278 [08:33<2:31:51, 34.91s/it]Val:   6%|▋         | 18/278 [08:54<2:13:47, 30.88s/it]Val:   7%|▋         | 19/278 [09:52<2:47:41, 38.85s/it]Val:   7%|▋         | 20/278 [10:29<2:44:11, 38.19s/it]Val:   8%|▊         | 21/278 [11:26<3:08:45, 44.07s/it]Val:   8%|▊         | 22/278 [11:50<2:41:41, 37.90s/it]Val:   8%|▊         | 23/278 [12:23<2:34:35, 36.37s/it]Val:   9%|▊         | 24/278 [12:52<2:25:19, 34.33s/it]Val:   9%|▉         | 25/278 [13:56<3:02:35, 43.30s/it]Val:   9%|▉         | 26/278 [14:11<2:26:12, 34.81s/it]Val:  10%|▉         | 27/278 [14:29<2:03:33, 29.54s/it]Val:  10%|█         | 28/278 [15:15<2:23:41, 34.49s/it]Val:  10%|█         | 29/278 [15:25<1:53:10, 27.27s/it]Val:  11%|█         | 30/278 [16:14<2:18:55, 33.61s/it]Val:  11%|█         | 31/278 [17:06<2:41:08, 39.14s/it]Val:  12%|█▏        | 32/278 [17:22<2:12:20, 32.28s/it]Val:  12%|█▏        | 33/278 [18:06<2:25:57, 35.75s/it]Val:  12%|█▏        | 34/278 [18:35<2:18:02, 33.94s/it]Val:  13%|█▎        | 35/278 [18:59<2:04:31, 30.75s/it]Val:  13%|█▎        | 36/278 [19:32<2:06:36, 31.39s/it]Val:  13%|█▎        | 37/278 [20:04<2:07:20, 31.70s/it]Val:  14%|█▎        | 38/278 [20:50<2:23:57, 35.99s/it]Val:  14%|█▍        | 39/278 [21:01<1:53:12, 28.42s/it]Val:  14%|█▍        | 40/278 [21:42<2:07:46, 32.21s/it]Val:  15%|█▍        | 41/278 [22:14<2:06:32, 32.04s/it]Val:  15%|█▌        | 42/278 [22:31<1:49:05, 27.74s/it]Val:  15%|█▌        | 43/278 [22:47<1:35:01, 24.26s/it]Val:  16%|█▌        | 44/278 [23:04<1:25:45, 21.99s/it]Val:  16%|█▌        | 45/278 [23:34<1:35:06, 24.49s/it]Val:  17%|█▋        | 46/278 [24:02<1:38:15, 25.41s/it]Val:  17%|█▋        | 47/278 [24:23<1:33:01, 24.16s/it]Val:  17%|█▋        | 48/278 [24:48<1:33:35, 24.41s/it]Val:  18%|█▊        | 49/278 [25:02<1:20:54, 21.20s/it]Val:  18%|█▊        | 50/278 [25:24<1:21:35, 21.47s/it]Val:  18%|█▊        | 51/278 [26:12<1:51:11, 29.39s/it]Val:  19%|█▊        | 52/278 [26:25<1:31:46, 24.36s/it]Val:  19%|█▉        | 53/278 [26:41<1:22:17, 21.95s/it]Val:  19%|█▉        | 54/278 [27:29<1:51:45, 29.94s/it]Val:  20%|█▉        | 55/278 [27:42<1:31:49, 24.71s/it]Val:  20%|██        | 56/278 [28:07<1:32:05, 24.89s/it]Val:  21%|██        | 57/278 [28:47<1:48:23, 29.43s/it]Val:  21%|██        | 58/278 [29:25<1:57:14, 31.97s/it]Val:  21%|██        | 59/278 [30:04<2:04:23, 34.08s/it]Val:  22%|██▏       | 60/278 [31:05<2:32:53, 42.08s/it]Val:  22%|██▏       | 61/278 [32:16<3:03:13, 50.66s/it]Val:  22%|██▏       | 62/278 [32:31<2:24:23, 40.11s/it]Val:  23%|██▎       | 63/278 [32:46<1:57:04, 32.67s/it]Val:  23%|██▎       | 64/278 [32:57<1:33:21, 26.18s/it]Val:  23%|██▎       | 65/278 [33:27<1:36:11, 27.10s/it]Val:  24%|██▎       | 66/278 [34:21<2:05:05, 35.40s/it]Val:  24%|██▍       | 67/278 [35:14<2:22:28, 40.52s/it]Val:  24%|██▍       | 68/278 [35:33<1:59:49, 34.23s/it]Val:  25%|██▍       | 69/278 [35:49<1:39:18, 28.51s/it]Val:  25%|██▌       | 70/278 [36:08<1:29:24, 25.79s/it]Val:  26%|██▌       | 71/278 [36:23<1:18:09, 22.66s/it]Val:  26%|██▌       | 72/278 [37:07<1:39:42, 29.04s/it]Val:  26%|██▋       | 73/278 [37:41<1:43:42, 30.35s/it]Val:  27%|██▋       | 74/278 [38:11<1:43:35, 30.47s/it]Val:  27%|██▋       | 75/278 [38:40<1:40:57, 29.84s/it]Val:  27%|██▋       | 76/278 [39:30<2:00:37, 35.83s/it]Val:  28%|██▊       | 77/278 [39:51<1:45:39, 31.54s/it]Val:  28%|██▊       | 78/278 [40:25<1:47:06, 32.13s/it]Val:  28%|██▊       | 79/278 [41:56<2:44:58, 49.74s/it]Val:  29%|██▉       | 80/278 [42:46<2:44:44, 49.92s/it]Val:  29%|██▉       | 81/278 [43:48<2:56:06, 53.64s/it]Val:  29%|██▉       | 82/278 [43:59<2:13:29, 40.87s/it]Val:  30%|██▉       | 83/278 [44:30<2:03:19, 37.94s/it]Val:  30%|███       | 84/278 [45:27<2:20:41, 43.51s/it]Val:  31%|███       | 85/278 [45:47<1:57:49, 36.63s/it]Val:  31%|███       | 86/278 [46:33<2:05:37, 39.26s/it]Val:  31%|███▏      | 87/278 [47:12<2:05:00, 39.27s/it]Val:  32%|███▏      | 88/278 [47:45<1:57:57, 37.25s/it]Val:  32%|███▏      | 89/278 [48:05<1:41:05, 32.09s/it]Val:  32%|███▏      | 90/278 [48:25<1:29:13, 28.47s/it]Val:  33%|███▎      | 91/278 [48:55<1:30:15, 28.96s/it]Val:  33%|███▎      | 92/278 [49:34<1:39:36, 32.13s/it]Val:  33%|███▎      | 93/278 [49:55<1:28:37, 28.74s/it]Val:  34%|███▍      | 94/278 [50:11<1:16:11, 24.84s/it]Val:  34%|███▍      | 95/278 [51:30<2:05:16, 41.08s/it]Val:  35%|███▍      | 96/278 [51:48<1:43:21, 34.07s/it]Val:  35%|███▍      | 97/278 [52:33<1:52:40, 37.35s/it]Val:  35%|███▌      | 98/278 [52:52<1:36:03, 32.02s/it]Val:  36%|███▌      | 99/278 [53:48<1:56:25, 39.02s/it]

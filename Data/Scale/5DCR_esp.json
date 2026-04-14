@@ -1,0 +1,56 @@
+[
+    {
+        "name": "Joyous_Exploration",
+        "questions": {
+            "1": "Considero las situaciones desafiantes como una oportunidad para crecer y aprender.",
+            "2": "Busco situaciones donde probablemente tenga que reflexionar profundamente sobre algo.",
+            "3": "Me gusta aprender sobre temas que me son desconocidos.",
+            "4": "Me fascina aprender nueva información."
+        }
+    },
+    {
+        "name": "Deprivation_Sensitivity",
+        "questions": {
+            "1": "Pensar en soluciones a problemas conceptuales difíciles me puede mantener despierto por la noche.",
+            "2": "Puedo pasar horas en un solo problema porque no puedo descansar sin saber la respuesta.",
+            "3": "Me siento frustrado si no logro resolver un problema, así que trabajo con más esfuerzo para resolverlo.",
+            "4": "Trabajo incansablemente en problemas que siento que deben resolverse."
+        }
+    },
+    {
+        "name": "Stress_Tolerance",
+        "questions": {
+            "1": "Ninguna duda puede detenerme de buscar nuevas experiencias.",
+            "2": "Puedo manejar el estrés que surge de entrar en situaciones inciertas.",
+            "3": "Encuentro fácil explorar nuevos lugares incluso cuando no tengo confianza en mis habilidades.",
+            "4": "Es fácil concentrarme cuando existe la posibilidad de que me tome por sorpresa."
+        }
+    },
+    {
+        "name": "Thrill_Seeking",
+        "questions": {
+            "1": "El riesgo es emocionante para mí.",
+            "2": "Cuando tengo tiempo libre, quiero hacer cosas un poco peligrosas.",
+            "3": "Crear una aventura a medida que avanzo es mucho más atractivo que una aventura planificada.",
+            "4": "Prefiero amigos que sean emocionantemente impredecibles."
+        }
+    },
+    {
+        "name": "Overt_Social_Curiosity",
+        "questions": {
+            "1": "Hago muchas preguntas para descubrir lo que interesa a otras personas.",
+            "2": "Cuando hablo con alguien entusiasmado, me interesa saber por qué.",
+            "3": "Cuando hablo con alguien, intento descubrir detalles interesantes sobre ellos.",
+            "4": "Me gusta entender por qué las personas actúan de cierta manera."
+        }
+    },
+    {
+        "name": "Covert_Social_Curiosity",
+        "questions": {
+            "1": "Cuando otras personas conversan, me gusta saber de qué hablan.",
+            "2": "Cuando estoy cerca de otras personas, me gusta escuchar sus conversaciones.",
+            "3": "Cuando las personas discuten, me interesa saber qué está pasando.",
+            "4": "Busco información sobre la vida privada de las personas de mi entorno."
+        }
+    }
+]
